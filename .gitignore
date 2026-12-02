@@ -1,0 +1,28 @@
+# Recorded sensor data
+bag/
+bag_aug05/
+*.bag
+*.db3
+*.mcap
+
+# Generated logs
+logs/
+*.log
+
+# Local credentials, agent settings, and editor settings
+.aws/
+.codex/
+.agents/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Python and operating-system caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
