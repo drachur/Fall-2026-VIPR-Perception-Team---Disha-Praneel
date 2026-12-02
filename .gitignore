@@ -1,0 +1,45 @@
+# Recordings, generated logs, and local settings
+bag/
+bag_aug05/
+rosbag/
+*.bag
+*.db3
+*.mcap
+*.svo
+*.svo2
+logs/
+log/
+*.log
+*.log.gz
+.aws/
+.ssh/
+.codex/
+.agents/
+.claude/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Generated accelerator models, executables, and simulator internals
+*.onnx
+*.pth
+*.pt
+*.xmodel
+*.so
+*.o
+*.a
+/kr260-lidar-accel/build/
+/kr260-lidar-accel/hls/tb_bev_raster
+/kr260-lidar-accel/hls/tb_bev_raster_fma
+
+# Raw roadside recording; scripts and verification images remain tracked
+/calib_work/roadside_videos/*.mkv

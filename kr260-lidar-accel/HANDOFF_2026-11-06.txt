@@ -1,0 +1,183 @@
+HANDOFF - 2026-11-06 (day 2) - KR260 reusable LiDAR accelerator (Praneel)
+Project folder: ~/Documents/kr260-lidar-accel/kr260-lidar-accel/   (all paths below are relative to it)
+Board copy:     ~/kr260-lidar-accel on the KR260   (ssh kr260)
+The cumulative handoff (day 1 + day 2) is HANDOFF.txt. This file covers today only.
+
+======================================================================
+1. SUMMARY
+======================================================================
+Today we got from "board locked, host-side only" to both models' LiDAR CNN branches running on the
+KR260's DPU, with every DPU output bit-exact against the quantizer's simulation.
+
+  InterFuser LiDAR front-end on the board:   11.5 ms/frame end to end
+      raster 4.1 ms (A53, stand-in for the FPGA kernel) + DPU 6.9 ms + host token 0.36 ms
+  TransFuser LiDAR branch on the board:      189 ms/frame, GPT transformers NOT included
+      DPU 78.8 ms + CPU sigmoids 12.3 ms + host fusion glue 92.5 ms (unoptimized) + raster 4.6 ms
+  Upstream numpy LiDAR preprocessing alone on the A53: 40.4 ms (InterFuser), 30.4 ms (TransFuser)
+
+All model results use RANDOM weights and SYNTHETIC point clouds: they prove the deployment path,
+not driving accuracy. Nothing has been committed or pushed anywhere; the project is not a git repo.
+
+======================================================================
+2. BOARD RULES (read before touching the board)
+======================================================================
+- Log in: ssh kr260   (= ubuntu@172.23.0.11, kria.local; key ~/.ssh/id_ed25519_kr260; host key pinned).
+  Praneel installed the key with ssh-copy-id; Claude never saw or typed the password.
+- After EVERY reboot, before any DPU program, Praneel runs (needs the sudo password):
+      ssh -t kr260 'sudo bash ~/kr260-lidar-accel/board/load_dpu_overlay.sh'
+  Expected at the end: "DPU overlay loaded", xclbin UUID 08E01005-A296-..., DPUCZDX8G CU at 0x80010000.
+  Without it, VART loads dpu.xclbin under the dfx-mgr base design and the board HARD-LOCKS (happened today).
+- After copying files to the board, run sync (an unclean shutdown today lost freshly copied files).
+- Praneel is now the only user. Other people's old experiments are still in /home/ubuntu: leave them alone.
+- Board disk: 2.4 GB free (92% full). RAM 3.8 GB. No torch on the board; numpy, pyyaml, g++ are there.
+- pytest on the board lives in ~/kr260-lidar-accel/.pylib (use PYTHONPATH=.pylib); nothing installed system-wide.
+
+======================================================================
+3. WHAT WAS DONE TODAY (in order)
+======================================================================
+3.1 Housekeeping
+  third_party/ re-cloned at the pinned commits (TransFuser 21bdb7e, InterFuser f0be8ea); push URLs set
+  to PUSH_DISABLED. Confirmed from the session history that no commit or push was ever made.
+
+3.2 Measurement harness - bench/ (stdlib-only Python; runs on the board)
+  Run recorder with per-stage latency, background power sampling, idle capture, energy per frame.
+  Every run writes results/runs/<run_id>/ and one row in results/results.csv (fixed columns).
+  "Official" runs refuse to start until the manifest's board + measurement_protocol fields are filled.
+  Docs: docs/measurement_protocol.md.
+
+3.3 Float reference dumper - tools/dump_reference.py (runs in the Vitis AI container via tools/vai.sh)
+  Builds both models from the upstream code and saves tensors at every accelerator boundary
+  (reference/<model>/<tag>/). Every dump's model input equals our golden rasterizer exactly.
+  TransFuser's waypoints need the full mmdet model (Disha's environment), so they are not dumped.
+
+3.4 Quantize + compile - tools/quantize_compile.py, report reports/compile/summary.md
+  InterFuser LiDAR branch -> 1 DPU subgraph, 4.13 GOP. TransFuser -> 3/6/14/2/1 DPU subgraphs split
+  by 21 SE sigmoids. Finding: TransFuser's grouped convs compile as dense convs, about 4x the compute
+  (34.4 vs 8.4 GOP). Finding: the DPU input scale for the BEV is 2^6; InterFuser's sum channel saturates.
+
+3.5 Host glue - host/glue.{h,cpp} (C ABI)
+  DPU int8 <-> float layout conversion (DPU_ROUND), BEV LUT, TransFuser fusion glue (pool, bilinear
+  upsample, add), InterFuser token mean. Matches upstream torch to 1.5e-7 relative.
+
+3.6 Raster kernel writes the DPU input directly - hls/, config blob version 2
+  New out_mode 1: int8 NHWC through a 16-entry LUT in the config blob, so the CPU never touches the
+  BEV between kernel and DPU. C simulation 36/36 byte-exact (incl. FMA build); exhaustive proof that
+  the LUT equals float2fix of the upstream value for every reachable count. Old v1 blobs are rejected.
+
+3.7 Board access + inventory
+  SSH key login set up; read-only inventory (board/info.txt); manifest v0.2 board fields filled.
+  Board runtime is Vitis AI 2.5 (VART/XIR 2.5.0, XRT 2.13, pynq-dpu 2.5); our models are built with
+  Vitis AI 3.5 and run fine on it. DPU fingerprint 0x0101000016010407 (from the board's own xmodels);
+  both models recompiled for it -> build/vai_board/ (configs/dpu/kr260_board_arch.json).
+
+3.8 Board CPU runs
+  On the A53: HLS C sim 36/36, pytest 102 passed / 8 skipped (PC-only data).
+  CPU baseline, 30k synthetic points, power from the ina260_u14 sensor (SOM only):
+    InterFuser  upstream numpy 40.4 ms | kernel code u8 + float 7.0 ms | kernel code int8 4.1 ms
+    TransFuser  upstream numpy 30.4 ms | kernel code u8 + float 6.8 ms | kernel code int8 4.4 ms
+  Report: reports/board/cpu_raster_baseline_2026-11-06.md.
+
+3.9 DPU crash, cause and fix
+  First InterFuser DPU attempt hard-locked the board (journal ended abruptly, power-cycle needed).
+  Cause: dfx-mgr loads the k26-starter-kits base design (no DPU) at boot; VART then made XRT load
+  dpu.xclbin under it. Fix: board/load_dpu_overlay.sh (xmutil unloadapp + PYNQ DpuOverlay), run as root.
+  Also added board/console_log.py (read-only serial console recorder); boot log in board/console_2026-11-06.log.
+
+3.10 InterFuser LiDAR front-end on the DPU - board/run_dpu_interfuser.py
+  raster (A53, int8 straight into the DPU input buffer) -> DPU (ResNet18-D + proj) -> host global token.
+  Bit-exact vs quantizer simulation (12,544 values x 4 frames); raster int8 exact; cosine vs float >= 0.9995.
+  11.5 ms/frame (87 fps). DPU 0.60 TOPS. Power: idle 4.31 W with the DPU loaded, active 5.65 W,
+  15.4 mJ/frame above idle. Report: reports/board/dpu_interfuser_2026-11-06.md.
+
+3.11 TransFuser LiDAR branch on the DPU - board/xgraph.py + board/run_dpu_transfuser.py
+  xgraph.py runs xmodels with several DPU subgraphs (VART) and CPU sigmoid subgraphs (numpy).
+  All 5 stages bit-exact vs quantizer simulation on 4/4 frames, including the 21 CPU sigmoids.
+  Chain without GPT: 189 ms/frame = DPU 78.8 (tf_s3 43.8) + sigmoids 12.3 + host glue 92.5 + raster 4.6.
+  Report: reports/board/dpu_transfuser_2026-11-06.md.
+
+======================================================================
+4. NEW OR CHANGED FILES TODAY
+======================================================================
+  bench/                           recorder.py, power.py, minyaml.py, bench_raster_cpu.py, results_table.py
+  board/info.txt                   board inventory (read-only)
+  board/load_dpu_overlay.sh        safe DPU load (root, after every reboot)
+  board/run_dpu_interfuser.py      InterFuser front-end check + bench on the DPU
+  board/xgraph.py                  multi-subgraph DPU/CPU runner
+  board/run_dpu_transfuser.py      TransFuser stage check + chain bench
+  board/console_log.py             read-only serial console recorder
+  board/console_2026-11-06.log     console log of the reboot
+  configs/dpu/kr260_board_arch.json  board DPU fingerprint for vai_c_xir
+  configs/adapters/interfuser.yaml   pred_wp confirmed as 10 waypoints
+  golden/hw_config.py              config blob v2 (out_mode + LUT)
+  hls/                             int8 NHWC output mode, Makefile lib + portable csim-fma, 36 vectors
+  host/                            glue library + Makefile
+  tools/vai.sh                     run commands in the Vitis AI container (tf or if environment)
+  tools/dump_reference.py          float reference dumper
+  tools/quantize_compile.py        PTQ + compile + DPU test vectors
+  tools/summarize_compile.py       writes reports/compile/summary.md
+  tests/                           test_bench, test_reference_dumps, test_host_glue, test_dpu_output_mode
+  docs/measurement_protocol.md, docs/support_matrix.md (v0.3), manifest/run_manifest.yaml (v0.2)
+  reports/compile/summary.md, reports/board/*.md
+  build/vai, build/vai_board       quantized + compiled xmodels (generic and board fingerprint)
+  reference/                       float reference dumps (random weights)
+  results/                         board benchmark records + DPU check JSONs
+  HANDOFF.txt                      cumulative handoff (updated);  HANDOFF_2026-11-06.txt  this file
+
+======================================================================
+5. HOW TO RESUME
+======================================================================
+  On the PC:
+    cd ~/Documents/kr260-lidar-accel/kr260-lidar-accel
+    python3 -m pytest -q -p no:warnings tests                 # 111 passed
+    make -C hls vectors csim                                   # 36/36
+    tools/vai.sh if python tools/quantize_compile.py --model interfuser --calib 16 --eval 4 \
+        --arch /work/configs/dpu/kr260_board_arch.json --out /work/build/vai_board
+    (same with "tf" and --model transfuser_2022)
+  Copy to the board (then sync on the board): the rsync line in HANDOFF.txt section 5, plus
+    rsync -a --relative build/vai_board/<model>/random_seed0/<stage>/{compiled,vectors} kr260:kr260-lidar-accel/
+  On the board (after load_dpu_overlay.sh):
+    cd ~/kr260-lidar-accel
+    make -C hls lib && make -C host lib
+    python3 board/run_dpu_interfuser.py check --xmodel build/vai_board/interfuser/random_seed0/if_lidar/compiled/if_lidar.xmodel \
+        --vectors build/vai_board/interfuser/random_seed0/if_lidar/vectors
+    python3 board/run_dpu_transfuser.py check --root build/vai_board/transfuser_2022/random_seed0
+    (replace check with bench and add --power hwmon:ina260_u14 --idle-s 5 for timing)
+  Pull results back: rsync -a kr260:kr260-lidar-accel/results/ results/
+
+======================================================================
+6. OPEN ITEMS
+======================================================================
+  Praneel
+  [ ] Run sudo xmutil bootfw_status on the board (boot_firmware is the last null board field).
+  [ ] Fill manifest measurement_protocol (latency/power boundary, frame counts) to allow official runs.
+  [ ] 12 V inline power meter: ina260_u14 measures the SOM only.
+  [ ] Free disk space on the PC (~31 GB free) before installing Vitis HLS.
+  Disha
+  [ ] Real weights (TransFuser args.txt + checkpoint, InterFuser checkpoint) and real CARLA clips:
+      everything today used random weights and synthetic clouds.
+  [ ] CARLA LiDAR points per tick (benchmarks use a 30k-point placeholder).
+  Team decision
+  [ ] TransFuser: grouped convs cost ~4x on the DPU (tf_s3 43.8 ms); 21 sigmoid crossings cost 12.3 ms.
+      Options: accept and optimize the host side, hard-sigmoid fine-tune, or prioritise InterFuser.
+
+======================================================================
+7. CAVEATS
+======================================================================
+  - Random weights + synthetic inputs everywhere: bit-exactness and timing are real, accuracy is not measured.
+  - The raster stage on the board is the HLS kernel's C code on the A53, not the FPGA kernel yet
+    (that needs Vitis HLS + a bitstream that contains both the DPU and the raster kernel).
+  - TransFuser timing excludes the four GPT transformers (no torch/ONNX runtime on the board yet).
+  - TransFuser host glue is first-version scalar C; its 92.5 ms is not representative of an optimized version.
+  - DPU clock on the PYNQ overlay is not verified, so "% of peak" figures are estimates.
+  - Two "fuser" processes on the PC are stuck in an uninterruptible kernel wait (harmless; clear on reboot).
+
+======================================================================
+8. NEXT STEPS (suggested order)
+======================================================================
+  1. Rewrite the TransFuser host glue: stay in NHWC, fuse dequant + add + requant, NEON. Big, easy win.
+  2. C++ VART runner for both pipelines (removes Python overhead between the 21 TransFuser subgraphs).
+  3. GPT transformers on the A53 (ONNX Runtime or a small C++ implementation) to complete TransFuser.
+  4. Free PC disk space, install the Vitis HLS version that matches the board flow, synthesize the
+     raster kernel, and build a bitstream with DPU + raster kernel.
+  5. With Disha's weights and clips: rerun dump_reference.py and quantize_compile.py with --weights,
+     then real accuracy and CARLA evaluation.

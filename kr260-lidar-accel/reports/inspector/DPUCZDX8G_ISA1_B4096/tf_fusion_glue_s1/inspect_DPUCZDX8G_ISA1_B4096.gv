@@ -1,0 +1,27 @@
+digraph TFFusionGlue {
+	input_0 [label="type:nndct_input
+name:TFFusionGlue::input_0
+assigned device:user
+out shape:[[1, 64, 64, 72]]" color=black]
+	"TFFusionGlue/AdaptiveAvgPool2d[pool]/161" [label="type:nndct_avgpool
+name:TFFusionGlue::TFFusionGlue/AdaptiveAvgPool2d[pool]/161
+assigned device:dpu
+out shape:[[1, 8, 8, 72]]" color=blue]
+	"TFFusionGlue/ret.3" [label="type:nndct_resize
+name:TFFusionGlue::TFFusionGlue/ret.3
+assigned device:cpu
+out shape:[[1, 64, 64, 72]]" color=red]
+	"TFFusionGlue/ret" [label="type:nndct_elemwise_add
+name:TFFusionGlue::TFFusionGlue/ret
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	return_0 [label="type:nndct_return
+name:TFFusionGlue::return_0
+assigned device:user
+out shape:[]" color=black]
+	input_0 -> "TFFusionGlue/AdaptiveAvgPool2d[pool]/161"
+	input_0 -> "TFFusionGlue/ret"
+	"TFFusionGlue/AdaptiveAvgPool2d[pool]/161" -> "TFFusionGlue/ret.3"
+	"TFFusionGlue/ret.3" -> "TFFusionGlue/ret"
+	"TFFusionGlue/ret" -> return_0
+}

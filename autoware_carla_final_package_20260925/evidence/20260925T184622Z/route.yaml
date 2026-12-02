@@ -1,0 +1,64 @@
+header:
+  stamp:
+    sec: 172
+    nanosec: 250002566
+  frame_id: map
+start_pose:
+  position:
+    x: 228.33123736994702
+    y: -2.017482139366074
+    z: -0.011149042125252912
+  orientation:
+    x: 0.0010044752998540959
+    y: -2.7003131686603834e-05
+    z: 0.00015363773423608315
+    w: 0.9999994833476914
+goal_pose:
+  position:
+    x: 354.42169189453125
+    y: -1.4429149627685547
+    z: 0.0
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: -0.09254085821743083
+    w: 0.9957088879589161
+segments:
+- preferred_primitive:
+    id: 1020
+    primitive_type: lane
+  primitives:
+  - id: 1020
+    primitive_type: lane
+- preferred_primitive:
+    id: 1691
+    primitive_type: lane
+  primitives:
+  - id: 1691
+    primitive_type: lane
+- preferred_primitive:
+    id: 1006
+    primitive_type: lane
+  primitives:
+  - id: 1006
+    primitive_type: lane
+uuid:
+  uuid:
+  - 64
+  - 174
+  - 1
+  - 32
+  - 73
+  - 115
+  - 17
+  - 62
+  - 184
+  - 56
+  - 71
+  - 170
+  - 115
+  - 227
+  - 195
+  - 13
+allow_modification: false
+---

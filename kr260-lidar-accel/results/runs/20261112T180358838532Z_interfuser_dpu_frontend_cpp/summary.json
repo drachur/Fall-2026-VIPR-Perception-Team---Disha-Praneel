@@ -1,0 +1,69 @@
+{
+  "run_id": "20261112T180358838532Z_interfuser_dpu_frontend_cpp",
+  "utc": "2026-11-12T18:03:58Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "raster=c_kernel_i8(A53);lidar=dpu(B4096),runner=cpp;token=host",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 20,
+  "n_measured": 300,
+  "e2e_ms": {
+    "n": 300,
+    "mean": 11.482682986666672,
+    "std": 0.09739516788810931,
+    "min": 11.307373,
+    "max": 12.185459,
+    "p50": 11.462469500000001,
+    "p90": 11.587572,
+    "p99": 11.897009800000001
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 300,
+      "mean": 4.159120249999998,
+      "std": 0.054249264336434226,
+      "min": 4.0587,
+      "max": 4.395422,
+      "p50": 4.152480000000001,
+      "p90": 4.229744999999999,
+      "p99": 4.28835931
+    },
+    "dpu_lidar": {
+      "n": 300,
+      "mean": 6.990941826666665,
+      "std": 0.04911760297650064,
+      "min": 6.918381,
+      "max": 7.355784,
+      "p50": 6.9867465,
+      "p90": 7.04378,
+      "p99": 7.124176199999999
+    },
+    "host_token": {
+      "n": 300,
+      "mean": 0.25857700666666666,
+      "std": 0.04694887610872986,
+      "min": 0.236132,
+      "max": 0.947017,
+      "p50": 0.252742,
+      "p90": 0.26955199999999996,
+      "p99": 0.38146049999999987
+    }
+  },
+  "fps": 87.08766071145291,
+  "window_s": 3.4535837280000004,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.3026799999999845,
+    "active_w": 5.646994219653183,
+    "energy_per_frame_mj": 65.01188736871664,
+    "dyn_energy_per_frame_mj": 15.479668586080026,
+    "samples_active": 173,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "4 synthetic clouds cycled; random weights"
+}

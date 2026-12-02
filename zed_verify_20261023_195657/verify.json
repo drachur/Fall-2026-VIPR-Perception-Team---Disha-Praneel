@@ -1,0 +1,232 @@
+[
+  {
+    "flip": "ON",
+    "depth_mode": "NEURAL",
+    "model": "ZED X",
+    "serial": 44544404,
+    "firmware": "2001",
+    "width": 1920,
+    "height": 1200,
+    "fps_setting": 30.0,
+    "baseline_m": 0.12007129192352295,
+    "fx": 729.111572265625,
+    "fy": 729.111572265625,
+    "cx": 941.189208984375,
+    "cy": 619.59130859375,
+    "frames_ok": 30,
+    "frames_requested": 30,
+    "measured_fps": 8.592,
+    "grab_ms_mean": 14.15,
+    "retrieve_ms_mean": 65.63,
+    "capture_latency_ms_mean": 136.6,
+    "capture_latency_ms_p95": 150.55,
+    "valid_depth_fraction_mean": 0.0148,
+    "probes": [
+      {
+        "name": "principal_point",
+        "px": 941,
+        "py": 620,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "image_center",
+        "px": 960,
+        "py": 600,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_25_25",
+        "px": 480,
+        "py": 300,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_50_25",
+        "px": 960,
+        "py": 300,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_75_25",
+        "px": 1440,
+        "py": 300,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_25_50",
+        "px": 480,
+        "py": 600,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_75_50",
+        "px": 1440,
+        "py": 600,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_25_75",
+        "px": 480,
+        "py": 900,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_50_75",
+        "px": 960,
+        "py": 900,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_75_75",
+        "px": 1440,
+        "py": 900,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      }
+    ]
+  },
+  {
+    "flip": "OFF",
+    "depth_mode": "NEURAL",
+    "model": "ZED X",
+    "serial": 44544404,
+    "firmware": "2001",
+    "width": 1920,
+    "height": 1200,
+    "fps_setting": 30.0,
+    "baseline_m": 0.12007129192352295,
+    "fx": 729.111572265625,
+    "fy": 729.111572265625,
+    "cx": 978.810791015625,
+    "cy": 580.40869140625,
+    "frames_ok": 30,
+    "frames_requested": 30,
+    "measured_fps": 8.636,
+    "grab_ms_mean": 17.07,
+    "retrieve_ms_mean": 63.0,
+    "capture_latency_ms_mean": 139.17,
+    "capture_latency_ms_p95": 156.3,
+    "valid_depth_fraction_mean": 0.0589,
+    "probes": [
+      {
+        "name": "principal_point",
+        "px": 979,
+        "py": 580,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "image_center",
+        "px": 960,
+        "py": 600,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_25_25",
+        "px": 480,
+        "py": 300,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_50_25",
+        "px": 960,
+        "py": 300,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_75_25",
+        "px": 1440,
+        "py": 300,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_25_50",
+        "px": 480,
+        "py": 600,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_75_50",
+        "px": 1440,
+        "py": 600,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_25_75",
+        "px": 480,
+        "py": 900,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_50_75",
+        "px": 960,
+        "py": 900,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      },
+      {
+        "name": "grid_75_75",
+        "px": 1440,
+        "py": 900,
+        "X": null,
+        "Y": null,
+        "Z": null,
+        "range": null
+      }
+    ]
+  }
+]

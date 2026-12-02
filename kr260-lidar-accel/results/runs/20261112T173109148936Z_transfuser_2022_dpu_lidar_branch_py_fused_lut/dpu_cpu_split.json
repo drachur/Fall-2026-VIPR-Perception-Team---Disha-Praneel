@@ -1,0 +1,22 @@
+{
+ "tf_s1": {
+  "dpu_ms": 7.11317353,
+  "cpu_sigmoid_ms": 0.17064089999999998
+ },
+ "tf_s2": {
+  "dpu_ms": 13.56461275,
+  "cpu_sigmoid_ms": 0.34804876
+ },
+ "tf_s3": {
+  "dpu_ms": 43.03295046,
+  "cpu_sigmoid_ms": 0.77599193
+ },
+ "tf_s4": {
+  "dpu_ms": 13.07438958,
+  "cpu_sigmoid_ms": 0.11290482
+ },
+ "tf_cc": {
+  "dpu_ms": 0.67306041,
+  "cpu_sigmoid_ms": 0.0
+ }
+}

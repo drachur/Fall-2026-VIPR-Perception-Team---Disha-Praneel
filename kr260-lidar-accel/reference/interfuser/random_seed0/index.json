@@ -1,0 +1,336 @@
+{
+ "model": "interfuser",
+ "tag": "random_seed0",
+ "weights": {
+  "random_init_seed": 0,
+  "note": "plumbing check only, not accuracy"
+ },
+ "args_txt": null,
+ "upstream_commit": "f0be8ea294c49a59febaa032dd6da40b475e3657",
+ "torch": "1.13.1",
+ "build_info": {
+  "timm": "0.4.13",
+  "stubbed_training_only_modules": [
+   "imgaug"
+  ],
+  "skipped_imagenet_pretrained_downloads": 1
+ },
+ "argv": [
+  "tools/dump_reference.py",
+  "--model",
+  "interfuser",
+  "--synthetic",
+  "2"
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "source": "synthetic_000",
+   "points_sha256": "ec0c58c23c301c528c8a9cde319bda3cb693dfeac3652e83e3b4ff3c15ad7340",
+   "n_points": 30000,
+   "tensors": {
+    "lidar_bev": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "4cd1b1a3a86239c6cb758e0003ea85cab42fe026f072d11af6fb2c397ed1aa17"
+    },
+    "lidar_backbone": {
+     "shape": [
+      1,
+      512,
+      7,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "8c072e4b276d165250a078ff510b16cecf6a7e2bea37505e93390a8b57a5a81a"
+    },
+    "lidar_token": {
+     "shape": [
+      1,
+      256,
+      7,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "a504cc6ecffa6a40cd59cbaedd67a62864f87c0ebb14561c519986fe4626d616"
+    },
+    "lidar_token_glob": {
+     "shape": [
+      1,
+      256,
+      1
+     ],
+     "dtype": "float32",
+     "sha256": "eb4f79e16a3d9fef3beffa794b916dc2fa7eb448803bb62542f57cd02f75c987"
+    },
+    "out_traffic": {
+     "shape": [
+      1,
+      400,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "2075546773b0ed68a24295ff33ce7668f5bcc4dbc3789a8a0e71e18258763de1"
+    },
+    "pred_wp": {
+     "shape": [
+      1,
+      10,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "1dcd161607ad6049b2b6102022cba9526a6d1489924e47962737669abaff84bc"
+    },
+    "out_is_junction": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "11a58c77f212fb204084b654c638e1fde8310344e0fdd5d8910a4a5114914124"
+    },
+    "out_traffic_light_state": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "fd26dfd62d8008029c75afa7103a86f0201f2ded272ba3fb4bf6a1e90a35c605"
+    },
+    "out_stop_sign": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "5eaace0e32eaaae0653cef5448afb0cb190df0467c7bb03a2ae4ac839ac31920"
+    },
+    "out_traffic_feature": {
+     "shape": [
+      1,
+      400,
+      256
+     ],
+     "dtype": "float32",
+     "sha256": "03c44cd935bb996ba35e44091e6956534238a68c7cbc2aaafbf8d5ddbb6ea09c"
+    },
+    "input_rgb": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "c4c013fd2c3e142f3e50574d8aa36e2430110a2e449ae972bc7caa73bf612ba5"
+    },
+    "input_rgb_left": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "d60dd442446816e5c7bbdd0aceb0a1a82b0e8f2bea631cf40d424b31028ef49b"
+    },
+    "input_rgb_right": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "d0f8510a61d4285ddf712bb03b6959ea4e46192ee1ece6e8c2c6ecc8ab9e66d0"
+    },
+    "input_rgb_center": {
+     "shape": [
+      1,
+      3,
+      128,
+      128
+     ],
+     "dtype": "float32",
+     "sha256": "713f71a67df7dba3c22835ae714948a4ace7f097a77b5961ae4b4ba2a27594c9"
+    },
+    "input_measurements": {
+     "shape": [
+      1,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "6b639c0c6a3c89f2f32b52e76f381a6ebda66d4501e5c846efeb93e622cba637"
+    },
+    "input_target_point": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "70e129055cbcb60861076dfdd439f78c40d3fd6c7f11a43f61cefb2b94e6c980"
+    }
+   }
+  },
+  {
+   "frame": 1,
+   "source": "synthetic_001",
+   "points_sha256": "8c888e9b0c2a12384c026864a1e1b9e3c698b14f184c26659f3b23ff63444c25",
+   "n_points": 30000,
+   "tensors": {
+    "lidar_bev": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "155d43741b45297f420ef4a60befb2d8a4c9c15738880a475c52323dcea5ab7b"
+    },
+    "lidar_backbone": {
+     "shape": [
+      1,
+      512,
+      7,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "46cce2ddca498ee454e8aecf1fd466c0e1896fd5fb3493623993049af9de0bec"
+    },
+    "lidar_token": {
+     "shape": [
+      1,
+      256,
+      7,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "8632114e16476fa58a5686a92957f6eeb3c84ac835120c50a7f618c0d4e76459"
+    },
+    "lidar_token_glob": {
+     "shape": [
+      1,
+      256,
+      1
+     ],
+     "dtype": "float32",
+     "sha256": "68b80b2f59f4fa849c6920d21c811521118a4db94e1ba4be55d645196f647b31"
+    },
+    "out_traffic": {
+     "shape": [
+      1,
+      400,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "886561236af402ecf501ab80170aed075f29fd744068c2ad33916de700dd9492"
+    },
+    "pred_wp": {
+     "shape": [
+      1,
+      10,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "d94442d01660344dd42c2c5bde3b0a7f8890c15a23f8f515de107bf4a8397786"
+    },
+    "out_is_junction": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "9516bc4c4d1888c81732c25dec6794d0c3e4915ba037e2bf64f5bd0297bf2cb2"
+    },
+    "out_traffic_light_state": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "099c3c66d1cf0d46934a5030e8344058df7a1c8d2ae9693818e193b831df7fa8"
+    },
+    "out_stop_sign": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "9d4cf75cb17049c735ffded753a913deae91ef0b703b877f87df1a3afbcbadaa"
+    },
+    "out_traffic_feature": {
+     "shape": [
+      1,
+      400,
+      256
+     ],
+     "dtype": "float32",
+     "sha256": "bd0c5a153a968f92c63e71d5bd79f2216c35d1e9c3ac7488eb264ea8f223fb5a"
+    },
+    "input_rgb": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "5542d41d315e547fccca970949b383c0f78fa89f9f6960405a9b26266b0305f1"
+    },
+    "input_rgb_left": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "e4a47d63609d1971be47d03f2d81ad0b3d9cbe9b8a64adf4c05825eb4bc6a0e6"
+    },
+    "input_rgb_right": {
+     "shape": [
+      1,
+      3,
+      224,
+      224
+     ],
+     "dtype": "float32",
+     "sha256": "af06bcb17d95fe5f584f503715422295d7b4e61b551523e793f93e61df28d3d9"
+    },
+    "input_rgb_center": {
+     "shape": [
+      1,
+      3,
+      128,
+      128
+     ],
+     "dtype": "float32",
+     "sha256": "734d1bf7ce9730122c345dc22d36c77ffdef83382b2899a79fdb3e675962859d"
+    },
+    "input_measurements": {
+     "shape": [
+      1,
+      7
+     ],
+     "dtype": "float32",
+     "sha256": "2c8004249faeddc752ec0425c8ac61b8168c2fbf0b8103a29b92dcccad597252"
+    },
+    "input_target_point": {
+     "shape": [
+      1,
+      2
+     ],
+     "dtype": "float32",
+     "sha256": "70e129055cbcb60861076dfdd439f78c40d3fd6c7f11a43f61cefb2b94e6c980"
+    }
+   }
+  }
+ ],
+ "adapter_boundaries_not_dumped": []
+}

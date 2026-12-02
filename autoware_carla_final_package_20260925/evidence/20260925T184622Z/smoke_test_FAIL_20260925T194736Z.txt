@@ -1,0 +1,31 @@
+AUTOWARE-CARLA CLOSED-LOOP SMOKE TEST
+Generated UTC: 2026-09-25T19:47:36.801031+00:00
+Evidence run: /home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z
+
+OVERALL RESULT: FAIL
+
+REQUIRED ACCEPTANCE CHECKS
+Localization:     PASS
+Trajectory:       PASS (7.418 Hz)
+Control command:  PASS (14.850 Hz)
+Vehicle status:   PASS (14.835 Hz)
+Diagnostics:      FAIL
+
+SUPPORTING CLOSED-LOOP EVIDENCE
+Kinematic state:  PASS (14.835 Hz)
+Autonomous control established: PASS
+Route reached ARRIVED:          PASS
+Functional driving evidence:    PASS
+CARLA collision check:          PASS (0 collision event(s))
+
+FIRST BLOCKING ERROR
+Localization diagnostic WARN from ekf_localizer caused brief MRM_OPERATING / EMERGENCY_STOP activity.
+
+DIAGNOSTIC CONTEXT
+Non-normal/unknown fail-safe samples during autonomous interval: 2
+The recorded drive still established autonomous control, vehicle motion, and ARRIVED. The diagnostic/fail-safe issue is retained as an open gap.
+
+SOURCE EVIDENCE
+/home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/review_console.txt
+/home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/carla_monitor_summary.json
+/home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/rosbag

@@ -1,0 +1,69 @@
+{
+  "run_id": "20261119T184516409823Z_interfuser_dpu_frontend_cpp",
+  "utc": "2026-11-19T18:45:16Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "raster=c_kernel_i8(A53);lidar=dpu(B4096),runner=cpp;token=host",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 20,
+  "n_measured": 300,
+  "e2e_ms": {
+    "n": 300,
+    "mean": 10.280649086666672,
+    "std": 0.0974082699082624,
+    "min": 10.161498,
+    "max": 11.030945,
+    "p50": 10.266204,
+    "p90": 10.3540731,
+    "p99": 10.718863009999998
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 300,
+      "mean": 3.0208455200000013,
+      "std": 0.05294004502359184,
+      "min": 2.976543,
+      "max": 3.721199,
+      "p50": 3.013968,
+      "p90": 3.043268,
+      "p99": 3.1605009999999996
+    },
+    "dpu_lidar": {
+      "n": 300,
+      "mean": 6.938515386666665,
+      "std": 0.0499465530260876,
+      "min": 6.865233,
+      "max": 7.287966,
+      "p50": 6.9391085,
+      "p90": 6.9893201000000005,
+      "p99": 7.118533899999999
+    },
+    "host_token": {
+      "n": 300,
+      "mean": 0.2501180400000001,
+      "std": 0.024826883269849154,
+      "min": 0.231022,
+      "max": 0.390823,
+      "p50": 0.246992,
+      "p90": 0.2661911,
+      "p99": 0.373826
+    }
+  },
+  "fps": 97.2701228852305,
+  "window_s": 3.09249146,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.309479999999982,
+    "active_w": 6.2287741935483885,
+    "energy_per_frame_mj": 64.20726028826665,
+    "dyn_energy_per_frame_mj": 19.783826631464162,
+    "samples_active": 155,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "4 synthetic clouds cycled; random weights; TRAINED InterFuser LiDAR branch (interfuser.pth.tar), recorded Town05 points"
+}

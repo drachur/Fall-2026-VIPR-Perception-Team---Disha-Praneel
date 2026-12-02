@@ -1,0 +1,526 @@
+{
+ "model": "transfuser_2022",
+ "tag": "random_seed0",
+ "weights": {
+  "random_init_seed": 0,
+  "note": "plumbing check only, not accuracy"
+ },
+ "args_txt": null,
+ "upstream_commit": "21bdb7eaf3aa9fa95219329883d520b3d48e4892",
+ "torch": "1.13.1",
+ "build_info": {
+  "image_architecture": "regnety_032",
+  "lidar_architecture": "regnety_032",
+  "use_velocity": false,
+  "n_layer": 8,
+  "img_resolution": [
+   160,
+   704
+  ],
+  "skipped_imagenet_pretrained_downloads": 1
+ },
+ "argv": [
+  "tools/dump_reference.py",
+  "--model",
+  "transfuser_2022",
+  "--synthetic",
+  "2"
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "source": "synthetic_000",
+   "points_sha256": "ec0c58c23c301c528c8a9cde319bda3cb693dfeac3652e83e3b4ff3c15ad7340",
+   "n_points": 30000,
+   "tensors": {
+    "lidar_bev": {
+     "shape": [
+      1,
+      2,
+      256,
+      256
+     ],
+     "dtype": "float32",
+     "sha256": "8971aef0c7546b8ec733d89f0c625bd0d7dec8a395608db323aa75acdc0298be"
+    },
+    "lidar_s1": {
+     "shape": [
+      1,
+      72,
+      64,
+      64
+     ],
+     "dtype": "float32",
+     "sha256": "0fb4092601c6d790b174c519f6177d26c3322bfb13f621bcc3793854d197bd1b"
+    },
+    "lidar_anchor_1": {
+     "shape": [
+      1,
+      72,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "35d746f5102a053e93a6059d69f2fde04a0926d1fa7e7a81dd1c0899b7413307"
+    },
+    "lidar_anchor_2": {
+     "shape": [
+      1,
+      216,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "e33ea2473b819af7e328c505ac9663948d2a2369469e8dd31a7f8ce178d69fa7"
+    },
+    "lidar_anchor_3": {
+     "shape": [
+      1,
+      576,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "7cc5614414126a1f1b71c1cc28e484ed582df91764e8401442ad33fcdfbb731a"
+    },
+    "lidar_anchor_4": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "446d1deab80fd0b29230bfd4eda8632570327c52d6484ebcdae7f5ed05be9480"
+    },
+    "lidar_gpt1": {
+     "shape": [
+      1,
+      72,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "a4c5ea6474846d694bc7dd6c3a12f34207dbe6a57bd149427a59497c96406e79"
+    },
+    "lidar_s1_fused": {
+     "shape": [
+      1,
+      72,
+      64,
+      64
+     ],
+     "dtype": "float32",
+     "sha256": "232a8f7bced9875fc7cc2fd06968a5f81401ae4e35c6904c787cb2491e25eb46"
+    },
+    "lidar_s2": {
+     "shape": [
+      1,
+      216,
+      32,
+      32
+     ],
+     "dtype": "float32",
+     "sha256": "0c9d4400f4fc8f557942ca127de841dd55e8632aa180972ad7e13d03612b9138"
+    },
+    "lidar_gpt2": {
+     "shape": [
+      1,
+      216,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "7a1cacb77061abb8880c0b4f50b9a4e8d222bf36e83081e2925b88f68b1732a5"
+    },
+    "lidar_s2_fused": {
+     "shape": [
+      1,
+      216,
+      32,
+      32
+     ],
+     "dtype": "float32",
+     "sha256": "d97c2e464307a3b2130e5620ec3b784b77b5a67e683af445046b66685208185e"
+    },
+    "lidar_s3": {
+     "shape": [
+      1,
+      576,
+      16,
+      16
+     ],
+     "dtype": "float32",
+     "sha256": "37434a00e21f415abb81089e5116365b9d28f37bde0449beee29897ef80d14a1"
+    },
+    "lidar_gpt3": {
+     "shape": [
+      1,
+      576,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "ef86fffba201e5da78a0f947f1fce5eff1f8e45fa255b4c33e518f5a3c0bbead"
+    },
+    "lidar_s3_fused": {
+     "shape": [
+      1,
+      576,
+      16,
+      16
+     ],
+     "dtype": "float32",
+     "sha256": "4101697d5bd5f5ee2be775f153f0a067683b1548a381f3fc9231ecabc42563a2"
+    },
+    "lidar_s4": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "446d1deab80fd0b29230bfd4eda8632570327c52d6484ebcdae7f5ed05be9480"
+    },
+    "lidar_gpt4": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "7c2919471b6f5b325a53932d27084d7338ab688ca1557fdaf2b75e2c8f00e2a7"
+    },
+    "lidar_s4_fused": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "d42c379da89817084790a80ba22cf53117bb4a54c761b7719444bf0a5c3267c0"
+    },
+    "lidar_cc": {
+     "shape": [
+      1,
+      512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "782395149b49eece634fb9f5d00df07a6cda9aefc274dca0bb0435648ca1c06a"
+    },
+    "bev_p2": {
+     "shape": [
+      1,
+      64,
+      64,
+      64
+     ],
+     "dtype": "float32",
+     "sha256": "a86bd402a17e8308c20ccdc4f2ecfc64b3194fe84af1e7a98d3853279b724425"
+    },
+    "bev_p3": {
+     "shape": [
+      1,
+      64,
+      32,
+      32
+     ],
+     "dtype": "float32",
+     "sha256": "295328d51079c873b80e150caccbc376f5b037c1f07c00b315a404504da8eaf5"
+    },
+    "bev_p4": {
+     "shape": [
+      1,
+      64,
+      16,
+      16
+     ],
+     "dtype": "float32",
+     "sha256": "1a9345317c72b523fdf6c09c5e6d56458e0e9d9bab1e90f54c4e071a87155aef"
+    },
+    "bev_p5": {
+     "shape": [
+      1,
+      64,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "76a203b2fd174720d124e2c00baee641802fd2810c2e29e699183801a9686681"
+    },
+    "fused_features": {
+     "shape": [
+      1,
+      512
+     ],
+     "dtype": "float32",
+     "sha256": "2c3f406ec6f06e212fc5455f5455e67b72db56a00db158670fd5e7c5b29dcb7c"
+    },
+    "image_input": {
+     "shape": [
+      1,
+      3,
+      160,
+      704
+     ],
+     "dtype": "float32",
+     "sha256": "8457a5fa75f902dded20f40ae009894403496c4f9f486e19ea71e2083d25c54b"
+    }
+   }
+  },
+  {
+   "frame": 1,
+   "source": "synthetic_001",
+   "points_sha256": "8c888e9b0c2a12384c026864a1e1b9e3c698b14f184c26659f3b23ff63444c25",
+   "n_points": 30000,
+   "tensors": {
+    "lidar_bev": {
+     "shape": [
+      1,
+      2,
+      256,
+      256
+     ],
+     "dtype": "float32",
+     "sha256": "92dae65349288fb547194dbdf732ff0880388f36d6f95ad9ee1324692df0839e"
+    },
+    "lidar_s1": {
+     "shape": [
+      1,
+      72,
+      64,
+      64
+     ],
+     "dtype": "float32",
+     "sha256": "8f78f69ca6f364bcc3e542915fc457410d1cb78f020a7e593c0d10042e8eaff0"
+    },
+    "lidar_anchor_1": {
+     "shape": [
+      1,
+      72,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "1432b3fd6c8c824bd5e3b1b6bc544fb2e65d08bb0119d8359ef93a97b0031fce"
+    },
+    "lidar_anchor_2": {
+     "shape": [
+      1,
+      216,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "da4bd65b47dafac42ee042eca47e295d92dd805f7ad32552ee9e9cd6f4cc7395"
+    },
+    "lidar_anchor_3": {
+     "shape": [
+      1,
+      576,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "3661cfed50476255d7114bb0e14e925e1355fbc13d9572aea6f9a8a20d243ed3"
+    },
+    "lidar_anchor_4": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "c994f614e3ec92acefbbaa22d638c9c3f86cf038f548d072be1db0c3cf8991a8"
+    },
+    "lidar_gpt1": {
+     "shape": [
+      1,
+      72,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "43e92de5f54b726d5524d67914f6aed349e99bda3986996cf4217e0e9143aa8d"
+    },
+    "lidar_s1_fused": {
+     "shape": [
+      1,
+      72,
+      64,
+      64
+     ],
+     "dtype": "float32",
+     "sha256": "0c90179e55f908f01b4a7d98e1d46242579e371f77e57ddd1cdf51fbdf3cb49f"
+    },
+    "lidar_s2": {
+     "shape": [
+      1,
+      216,
+      32,
+      32
+     ],
+     "dtype": "float32",
+     "sha256": "71a0146f8e9611fe4944e8b317e2dd8842b775dc1ae83527a8e6b472ac7ae80f"
+    },
+    "lidar_gpt2": {
+     "shape": [
+      1,
+      216,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "eb8021ba41077a9e9f5c6346c12925931f4b57d700013074ba5bc378750fb675"
+    },
+    "lidar_s2_fused": {
+     "shape": [
+      1,
+      216,
+      32,
+      32
+     ],
+     "dtype": "float32",
+     "sha256": "526a7e5a32b4eb0509e9afdfa3a94eaf07963263b78bb5734f173e7615e5ea37"
+    },
+    "lidar_s3": {
+     "shape": [
+      1,
+      576,
+      16,
+      16
+     ],
+     "dtype": "float32",
+     "sha256": "42570e24e5402e665c21de671cb0d2a59599a31f4961020b26d4d5595214e7d4"
+    },
+    "lidar_gpt3": {
+     "shape": [
+      1,
+      576,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "9285c0cddaf95a90907203649765267bf8d29149578546c6cd18e42c1bc226ca"
+    },
+    "lidar_s3_fused": {
+     "shape": [
+      1,
+      576,
+      16,
+      16
+     ],
+     "dtype": "float32",
+     "sha256": "069270bbfff1c34fcf7f3a606541fe574140327645c7660d0d59ebc5d98cc559"
+    },
+    "lidar_s4": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "c994f614e3ec92acefbbaa22d638c9c3f86cf038f548d072be1db0c3cf8991a8"
+    },
+    "lidar_gpt4": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "a810ac9af6bf6f449c3192c3f2e97d65802c1aa6b36f1d1d2dbf22f165f78ad9"
+    },
+    "lidar_s4_fused": {
+     "shape": [
+      1,
+      1512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "c1b600efe2b8b924e3a0bab0d0737e67dafd499d15cd9d50f48049981bcaacc4"
+    },
+    "lidar_cc": {
+     "shape": [
+      1,
+      512,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "2cc55a859b5d7b4fa9fbae1f2c57ae36d28843875a7902928225b1c7061bd5d1"
+    },
+    "bev_p2": {
+     "shape": [
+      1,
+      64,
+      64,
+      64
+     ],
+     "dtype": "float32",
+     "sha256": "b62a78e2fe087fc518a4cd11ece2ba8b4d5e079f671c6b0675226a1114de6d38"
+    },
+    "bev_p3": {
+     "shape": [
+      1,
+      64,
+      32,
+      32
+     ],
+     "dtype": "float32",
+     "sha256": "58b193faaa80221513f6f413239f88ac417216da8e8874c56a8ad741f3b0282e"
+    },
+    "bev_p4": {
+     "shape": [
+      1,
+      64,
+      16,
+      16
+     ],
+     "dtype": "float32",
+     "sha256": "221684694be20d32f31efb396048d480ca6adf20925b217cd649336ce653f95d"
+    },
+    "bev_p5": {
+     "shape": [
+      1,
+      64,
+      8,
+      8
+     ],
+     "dtype": "float32",
+     "sha256": "3cb2b6354c659d8c0ff1a80044aa3ecec003879d38a23dc049d990c7edccc61b"
+    },
+    "fused_features": {
+     "shape": [
+      1,
+      512
+     ],
+     "dtype": "float32",
+     "sha256": "300b6a379e3b7c7a478a33ec3df1c94eff5668d8ed01f453ee18cc8e6d2091c5"
+    },
+    "image_input": {
+     "shape": [
+      1,
+      3,
+      160,
+      704
+     ],
+     "dtype": "float32",
+     "sha256": "fea27345cc361a6932387e64c8d745cfb42df184c42044d86f28159e0bce4be1"
+    }
+   }
+  }
+ ],
+ "adapter_boundaries_not_dumped": [
+  "pred_wp"
+ ]
+}

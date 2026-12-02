@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-09-25T18:46:23.042827+00:00",
+  "label": "pre_drive",
+  "endpoint": {
+    "host": "localhost",
+    "port": 2000
+  },
+  "expected_spawn_string": "229.781677,2.020112,0.300000,0.000000,0.000000,-0.000092",
+  "scope": "CARLA fixed-spawn check only; ROS parameters, localization, route, collision absence, and driving are not assessed.",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "CARLA versions",
+      "passed": true,
+      "detail": "client=0.9.15, server=0.9.15"
+    },
+    {
+      "name": "Town01 map",
+      "passed": true,
+      "detail": "Carla/Maps/Town01"
+    },
+    {
+      "name": "Synchronous 0.05 s steps",
+      "passed": true,
+      "detail": "sync=True, fixed_delta_seconds=0.05"
+    },
+    {
+      "name": "Fresh advancing frames",
+      "passed": true,
+      "detail": "[{'frame': 27862, 'simulation_seconds': 999.9932980173035}, {'frame': 27863, 'simulation_seconds': 1000.0432980180485}, {'frame': 27864, 'simulation_seconds': 1000.0932980187936}]"
+    },
+    {
+      "name": "Exactly one ego_vehicle",
+      "passed": true,
+      "detail": "ego count=1"
+    },
+    {
+      "name": "Prius blueprint",
+      "passed": true,
+      "detail": "vehicle.toyota.prius"
+    },
+    {
+      "name": "Finite pose and velocity",
+      "passed": true,
+      "detail": "All pose/velocity values must be finite"
+    },
+    {
+      "name": "Fixed spawn XY",
+      "passed": true,
+      "detail": "error=0.002142 m; tolerance=0.5 m"
+    },
+    {
+      "name": "Fixed spawn heading",
+      "passed": true,
+      "detail": "error=0.000623 deg; tolerance=2 deg"
+    },
+    {
+      "name": "Settled on this road",
+      "passed": true,
+      "detail": "z=0.036879 m, roll=-0.008423 deg, pitch=0.003388 deg"
+    },
+    {
+      "name": "Stationary",
+      "passed": true,
+      "detail": "speed=0.000000 m/s; limit=0.1 m/s"
+    }
+  ],
+  "observations": {
+    "client_version": "0.9.15",
+    "server_version": "0.9.15",
+    "map": "Carla/Maps/Town01",
+    "synchronous_mode": true,
+    "fixed_delta_seconds": 0.05,
+    "actor_count": 183,
+    "vehicle_count": 1,
+    "frames": [
+      {
+        "frame": 27862,
+        "simulation_seconds": 999.9932980173035
+      },
+      {
+        "frame": 27863,
+        "simulation_seconds": 1000.0432980180485
+      },
+      {
+        "frame": 27864,
+        "simulation_seconds": 1000.0932980187936
+      }
+    ],
+    "egos": [
+      {
+        "id": 197,
+        "type": "vehicle.toyota.prius",
+        "role": "ego_vehicle",
+        "pose": {
+          "x": 229.78167724609375,
+          "y": 2.017969846725464,
+          "z": 0.03687934949994087,
+          "roll": -0.008422850631177425,
+          "pitch": 0.0033877736423164606,
+          "yaw": 0.000531274767126888
+        },
+        "speed_mps": 0.0
+      }
+    ]
+  },
+  "finished_utc": "2026-09-25T18:46:23.276903+00:00"
+}

@@ -1,0 +1,54 @@
+# One versioned manifest shared by Praneel and Disha. Every benchmark row cites a manifest version.
+manifest_version: 0.2
+date: 2026-11-06
+
+board:                     # board/info.txt (collect_board_info.sh over SSH, 2026-11-06)
+  serial_console: /dev/serial/by-id/usb-Xilinx_KR_Carrier_Card_XFL1AKMQEM1L-if01-port0
+  ssh: "kr260 = ubuntu@172.23.0.11 (kria.local), key ~/.ssh/id_ed25519_kr260"
+  model: "ZynqMP KR260 revB, 4x A53, 3.8 GiB RAM, cma=1000M, root disk 29 GB (2.5 GB free)"
+  os_image: "Ubuntu 22.04.4 LTS (Kria image; image file + sha256 unknown)"
+  kernel: "5.15.0-1027-xilinx-zynqmp #31-Ubuntu SMP Wed Feb 21 04:33:09 UTC 2024"
+  boot_firmware: null      # needs `sudo xmutil bootfw_status` (sudo needs the password: run it yourself)
+  app_overlay: "PYNQ pynq-dpu 2.5 overlay (fpga_manager overlays: k26-starter-kits_image_1, pynq); /etc/vart.conf -> /usr/lib/dpu.xclbin sha256:8f06683693b883b0127cfcb4114533c904790b8d813ca108cdfe70a0947726c7"
+  dpu_arch_json: "configs/dpu/kr260_board_arch.json (fingerprint only)"
+  dpu_fingerprint: "0x0101000016010407 (inferred from the board's own *_kr260.xmodel files; CONFIRM with xdputil query)"
+  vart_xir_version: "libvart 2.5.0, libxir 2.5.0, libtarget-factory 2.5.0, XRT 2.13.0 (zocl 2.13.0), pynq-dpu 2.5"
+  power_mode: "cpufreq governor userspace @ 1.333 GHz (cpu0)"
+  power_sensor: "hwmon ina260_u14 (SOM 5 V input: ~5.06 V, ~3.5 W idle); does NOT include the carrier"
+  shared: "board is shared: other users' PYNQ overlay, Jupyter (root) and experiments are on it. Do not load overlays or run the DPU without coordinating."
+
+toolchain:
+  vitis_ai: xilinx/vitis-ai-pytorch-cpu:ubuntu2004-3.5.0.306@sha256:baf43fd9d6e1ea5a2c12b727ac3aafd15ead936172bcd636d7af98b0cca49298
+  vitis_ai_pytorch: "torch 1.13.1, pytorch_nndct 3.5.0+60df3f1"
+  timm_for_inspection: "0.6.7 (TransFuser pin) sha256:4bbd7a5c9ae462ec7fec3d99ffc62ac2012010d755248e3de778d50bce5f6186"
+  inspector_target: "DPUCZDX8G_ISA1_B4096 (generic K26 target; RERUN with board arch.json fingerprint)"
+  quantizer: "vai_q_pytorch (pytorch_nndct 3.5, same container), PTQ calib mode, DPU_ROUND"
+  compiler: "vai_c_xir 3.5 with container arch /opt/vitis_ai/compiler/arch/DPUCZDX8G/KV260/arch.json sha256:1f47e9d34feb..."
+  interfuser_timm: "0.4.13 vendored in third_party/interfuser/interfuser/timm (imgaug stubbed; training-only)"
+  host_compiler: "g++ 11.4 (x86 tests); aarch64 build pending"
+  vivado_vitis_hls: null   # not installed on host yet; hls/ csim runs with g++
+  petalinux_or_ubuntu_sdk: null
+
+models:
+  transfuser_2022:
+    repo_commit: 21bdb7eaf3aa9fa95219329883d520b3d48e4892
+    adapter: configs/adapters/transfuser_2022.yaml
+    checkpoint: null       # models_2022.zip member + sha256
+    original_env: null     # conda env export + CARLA version
+  interfuser:
+    repo_commit: f0be8ea294c49a59febaa032dd6da40b475e3657
+    adapter: configs/adapters/interfuser.yaml
+    checkpoint: null
+    original_env: null
+
+data:                      # supplied by Disha
+  equivalence_clips: []    # [{id, path, sha256}]
+  calibration_split: null
+  heldout_eval_split: null
+
+measurement_protocol:
+  warmup_frames: null
+  measured_frames: null
+  latency_boundary: null   # e.g. "point cloud in KR260 DDR -> waypoints in host memory"
+  power_boundary: null     # e.g. "DC jack, external meter X" ; record idle and active
+  batch_size: 1

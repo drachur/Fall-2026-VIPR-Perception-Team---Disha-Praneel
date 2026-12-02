@@ -1,0 +1,49 @@
+{
+  "run_id": "20261112T182931783311Z_transfuser_2022_tf_img_s4_cpp",
+  "utc": "2026-11-12T18:29:31Z",
+  "official": false,
+  "model": "transfuser_2022",
+  "pipeline": "tf_img_s4=dpu(B4096),runner=cpp",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 5,
+  "n_measured": 50,
+  "e2e_ms": {
+    "n": 50,
+    "mean": 7.583214919999998,
+    "std": 0.04628122248744351,
+    "min": 7.498935,
+    "max": 7.670196,
+    "p50": 7.6016505,
+    "p90": 7.628192,
+    "p99": 7.6681772
+  },
+  "stages_ms": {
+    "dpu": {
+      "n": 50,
+      "mean": 7.554124620000001,
+      "std": 0.04603532985360484,
+      "min": 7.472324,
+      "max": 7.641346,
+      "p50": 7.5742655,
+      "p90": 7.5947499,
+      "p99": 7.6391459
+    }
+  },
+  "fps": 131.87019101391897,
+  "window_s": 0.380645106,
+  "power": {
+    "source": "none",
+    "idle_w": null,
+    "active_w": null,
+    "energy_per_frame_mj": null,
+    "dyn_energy_per_frame_mj": null,
+    "samples_active": 0,
+    "samples_idle": 0,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "tf_img_s4; random weights; check max_lsb 0"
+}

@@ -1,0 +1,89 @@
+{
+  "run_id": "20261112T183105952433Z_transfuser_2022_perception_both_branches",
+  "utc": "2026-11-12T18:31:05Z",
+  "official": false,
+  "model": "transfuser_2022",
+  "pipeline": "perception: raster(A53)+lidar 5 stages+image 5 stages (DPU, grouped-conv split, C++ runner)+fused glue (lidar 8x8, image 5x22 anchors); GPT excluded (zero stand-in)",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 5,
+  "n_measured": 50,
+  "e2e_ms": {
+    "n": 50,
+    "mean": 185.15883462000002,
+    "std": 0.5895265163796191,
+    "min": 183.965198,
+    "max": 186.569907,
+    "p50": 185.027896,
+    "p90": 185.99123780000002,
+    "p99": 186.41351762
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 50,
+      "mean": 4.5322998199999995,
+      "std": 0.050731285138700025,
+      "min": 4.451132,
+      "max": 4.644263,
+      "p50": 4.5301525,
+      "p90": 4.5954539,
+      "p99": 4.63838349
+    },
+    "lidar_dpu": {
+      "n": 250,
+      "mean": 9.652736439999996,
+      "std": 9.365953964216839,
+      "min": 0.735157,
+      "max": 28.262276,
+      "p50": 5.873275,
+      "p90": 27.513508899999998,
+      "p99": 27.96559383
+    },
+    "image_dpu": {
+      "n": 250,
+      "mean": 17.053008192000004,
+      "std": 16.798525372162512,
+      "min": 0.843748,
+      "max": 49.537276,
+      "p50": 11.022618999999999,
+      "p90": 48.9919738,
+      "p99": 49.339080089999996
+    },
+    "glue_lidar": {
+      "n": 200,
+      "mean": 4.306431985000002,
+      "std": 1.098196367320652,
+      "min": 3.15245,
+      "max": 6.206428,
+      "p50": 4.151464000000001,
+      "p90": 6.0932479,
+      "p99": 6.14691341
+    },
+    "glue_image": {
+      "n": 200,
+      "mean": 7.2190989349999946,
+      "std": 1.849612058006154,
+      "min": 5.251179,
+      "max": 10.345887,
+      "p50": 6.9929559999999995,
+      "p90": 10.226239999999999,
+      "p99": 10.296028499999998
+    }
+  },
+  "fps": 5.4007684918318475,
+  "window_s": 9.259707817,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.307759999999989,
+    "active_w": 5.505939524838007,
+    "energy_per_frame_mj": 1019.7751114638995,
+    "dyn_energy_per_frame_mj": 222.00313254870295,
+    "samples_active": 463,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "random weights; 30000 synthetic pts; GPT ~3-5 s/frame on the A53 not included"
+}

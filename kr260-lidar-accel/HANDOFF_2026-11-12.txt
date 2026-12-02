@@ -1,0 +1,281 @@
+HANDOFF - 2026-11-12 (day 3) - KR260 reusable LiDAR accelerator (Praneel)
+Project folder: ~/Documents/kr260-lidar-accel/kr260-lidar-accel/   (all paths below are relative to it)
+Board copy:     ~/kr260-lidar-accel on the KR260   (ssh kr260)
+Earlier days: HANDOFF_2026-11-06.txt (day 2). Cumulative handoff: HANDOFF.txt. This file covers today only.
+
+======================================================================
+1. SUMMARY
+======================================================================
+Today was about making the deployed pipelines fast and finding out where the real frame time goes.
+Everything was measured on the KR260, stays bit-exact against the quantizer's simulation where the DPU
+is involved, and uses RANDOM weights + SYNTHETIC inputs (speed and correctness, not accuracy).
+
+  TransFuser LiDAR branch (raster + 5 DPU stages + host glue, no GPT):
+      181.9 ms  (start of day)
+  ->  104.9 ms  fused NHWC host glue + exact sigmoid lookup tables
+  ->  101.6 ms  unused CPU step dropped (Python runner)
+  ->   94.3 ms  C++ graph runner
+  ->   69.2 ms  grouped convolutions split per group (float-identical; DPU 70.6 -> 45.6 ms)
+  InterFuser LiDAR front end: 11.4 ms (unchanged; Python and C++ runner the same)
+  InterFuser camera branch on the DPU (new, 13:20): 57.7 ms for 4 views, bit-exact
+  => InterFuser perception measured as one pipeline: 69.6 ms/frame, 65.9 ms with the raster overlapped
+     (~15 fps); with the fp32 transformer ~1.0 s/frame
+
+  TransFuser image branch on the DPU (new, 13:29): 84.0 ms for 5 stages, bit-exact (grouped-conv split)
+  => TransFuser perception (both branches + glue) measured as one pipeline: 185 ms/frame sequential,
+     150.7 ms with the two branches in parallel threads (identical results), GPTs excluded
+
+  The transformers, measured on the A53 with ONNX Runtime (4 threads):
+                                   fp32        int8 (dynamic, exploratory)
+      InterFuser enc+dec+heads     947 ms      729 ms
+      TransFuser 4 GPT blocks      ~5.3 s      ~3.1 s   (GPT4 alone: 220M parameters)
+
+  InterFuser fully on the board (perception on the DPU pipelined with the fp32 transformer on the A53):
+      1.04 frames/s, ~1.04 s latency per frame (board/interfuser_pipelined.py)
+
+  Main conclusion: the LiDAR front end is no longer the bottleneck for either model. The transformers
+  on the A53 take ~1 s (InterFuser) or ~3-5 s (TransFuser) per frame, fp32 or int8, and they are
+  80-90% dense matrix multiplication (profiled), with all 4 A53 cores already in use. Both models'
+  camera and LiDAR CNNs now run bit-exact on the DPU. Where the transformers run is now a team
+  decision (section 6).
+
+Nothing has been committed or pushed anywhere; the project is not a git repo.
+
+======================================================================
+2. BOARD STATE AND RULES
+======================================================================
+- The board is ON (up since ~12:21 EST), DPU overlay loaded (xclbin 08E01005-...), idle.
+  It can stay on. To power off, shut down cleanly:  ssh -t kr260 'sudo shutdown -h now'
+- After EVERY boot, before any DPU program, Praneel runs (needs the sudo password; Claude cannot):
+      ssh -t kr260 'sudo bash ~/kr260-lidar-accel/board/load_dpu_overlay.sh'
+- After copying files to the board, run sync.
+- Board disk: 1.7 GB free (94% full) after today's models. If space runs short, build/gpt_onnx on the
+  board (~340 MB, fp32 + int8 transformer models) can be deleted and re-copied later.
+- Private Python packages on the board live in ~/kr260-lidar-accel/.pylib (PYTHONPATH=.pylib):
+  pytest 8.3.3 and, new today, onnxruntime 1.16.3 (installed --no-deps; works with the board's numpy 1.21.5).
+- Approvals today: ONNX Runtime wheel for the board (yes); onnx/onnxruntime into a private PC venv for
+  the int8 step (yes, "time int8"); TransFuser checkpoint download (NOT approved, not done).
+
+======================================================================
+3. WHAT WAS DONE TODAY (in order)
+======================================================================
+3.1 Fused TransFuser host glue - host/glue.cpp, host/glue.h, host/Makefile
+  - glue_fuse_residual_nhwc: dequant + bilinear-upsampled GPT output + residual add + requant in one pass,
+    staying in the DPU's NHWC int8 layout. Exact round-half-up without the float "x + 0.5" trap.
+  - glue_pool_anchors_nhwc: 8x8 GPT anchors pooled from int8 in int32.
+  - Bit-identical to the previous glue (tests on random data at all 4 stage shapes, rounding edge cases,
+    and real upstream TransFuser tensors). Built -O3 -ffp-contract=off -fno-trapping-math (the last flag
+    lets the channel loops vectorize; it changes no results). 3.7-7.1x faster on the PC.
+
+3.2 Exact sigmoid tables + runner cleanup - board/xgraph.py
+  - The 21 fix2float -> sigmoid -> float2fix CPU subgraphs become 256-entry int8 tables built with the
+    same numpy math (tests/test_xgraph_lut.py: identical for every int8 input, fix points 0-13 x 0-8).
+  - DPU output buffers reused; VART imported lazily (pure parts testable on the PC).
+  - Board: still bit-exact; TransFuser chain 181.9 -> 104.9 ms (glue 85.3 -> 17.0, sigmoids 12.5 -> 4.9).
+
+3.3 C++ graph runner - board/cpp/xgraph_runner.cpp, board/cpp/Makefile, board/xgraph_cpp.py
+  - libxgraph.so built on the board against VART 2.5 RunnerExt (zero-copy runner buffers), C ABI,
+    ctypes wrapper with the same interface as the Python runner. Selected with --runner cpp.
+  - Its sigmoid tables (std::exp) equal the numpy tables for all 126 fix-point pairs compared.
+  - Honest note: the first version was no faster than Python (105.7 ms). Python overhead was never the
+    main cost. What helped: dropping CPU subgraphs nobody reads (each stage ended with a fix2float of the
+    whole output map) in both runners, and not copying DPU outputs. Result: Python 101.6 ms, C++ 94.3 ms.
+  - InterFuser through the C++ runner: 11.46 ms vs 11.41 ms Python (one DPU subgraph, nothing to gain).
+
+3.4 Grouped-convolution split - tools/quantize_compile.py --group-split
+  - Each of RegNetY's 21 grouped 3x3 ConvNormAct (groups 3/9/24/63) becomes G branches
+    conv -> BN slice -> ReLU, then concat. Float output identical to upstream (rel L2 0.0).
+  - Pitfalls fixed: a ReLU after the concat went to the CPU (+13 crossings) -> BN and ReLU moved into each
+    branch; TransFuser's LidarEncoder deletes stem.conv -> guarded.
+  - Compiled workload 34.4 -> 8.3 GOP (now equals the model's real compute); partition unchanged.
+  - Board: bit-exact (5 stages x 4 frames). DPU 70.6 -> 45.6 ms; chain 94.2 -> 69.2 ms; 94 -> 71 mJ/frame
+    above idle. tf_s3: 4.5x less work but 1.5x less time (24-channel convs use the DPU poorly).
+  - Models: build/vai_board_gsplit/transfuser_2022/random_seed0/ (stage 3 compile takes ~6.5 min).
+
+3.5 TransFuser GPT transformers on the A53 - tools/export_gpt_onnx.py, board/bench_gpt_onnx.py
+  - GPT blocks built from upstream code, real inputs captured from a forward pass, exported to ONNX
+    (GPT1-3 full, GPT3 and GPT4 as 1-layer copies; GPT4 full would be ~880 MB fp32).
+  - ONNX Runtime 1.16.3 on the board matches PyTorch (rel L2 < 1e-6).
+  - fp32, 4 threads: GPT1 96 ms, GPT2 224 ms, GPT3 828 ms, GPT4 ~4.1 s estimated (upper bound 5.5 s).
+    The 1-layer -> 8-layer extrapolation is rough (8 x 1-layer GPT3 = 1.35 s vs 0.83 s measured), hence the range.
+
+3.6 InterFuser transformer + heads on the A53 - tools/export_interfuser_head_onnx.py, board/bench_interfuser_head_onnx.py
+  - Everything after forward_features (encoder 6, decoder 6 with 411 queries, GRU waypoints, heads),
+    17.4M parameters. The export wrapper reproduces the full upstream forward exactly (checked).
+  - fp32: 947 ms/frame on 4 threads, 3.29 s on 1 thread.
+
+3.7 int8 transformers (exploratory) - tools/quantize_onnx_int8.py
+  - ONNX Runtime pre-processing + dynamic int8 quantization, done on the PC in a private venv.
+    Note: that venv lives in this session's scratch folder and may disappear. To recreate:
+      python3 -m venv <dir>; <dir>/bin/pip install onnx==1.15.0 onnxruntime==1.16.3 "numpy<2"
+  - Board, 4 threads: InterFuser 947 -> 729 ms; GPT1 96 -> 109 ms, GPT2 224 -> 199 ms, GPT3 828 -> 589 ms,
+    GPT4 ~4.1 -> ~2.2 s (bound 3.7 s); all four GPTs ~5.3 -> ~3.1 s. Only 1.3-1.8x: the A53 (ARMv8.0)
+    has no int8 dot-product instructions.
+  - Accuracy flag: GPT int8 outputs stay at cosine >= 0.9997 vs fp32, but InterFuser's int8 head deviates
+    strongly on a random-weight frame (waypoints cosine 0.68, small heads near noise). Check with real
+    weights before considering int8 for InterFuser.
+
+3.8 InterFuser camera branch on the DPU (13:17-13:20) - tools/quantize_compile.py, board/check_bench_xmodel.py
+  - New compile targets if_rgb (224x224) and if_rgb_center (128x128): ResNet50-D features[-1] + 1x1 proj,
+    one DPU subgraph each, 8.73 / 2.85 GOP, quantized cosine 0.9994. Output: build/vai_board_rgb/.
+    tools/dump_reference.py now also records the camera tokens (rgb_token_1..4: front, left, right, center).
+  - board/check_bench_xmodel.py: generic check + timing for any single-input xmodel with test vectors.
+  - Board: bit-exact (0 LSB vs quantizer sim, cosine vs float >= 0.9993). DPU 16.6 ms per 224 view,
+    8.0 ms for the center view -> 57.7 ms per frame for 4 views (sequential, batch 1).
+
+3.9 Transformer profiles (13:21-13:23) - board/profile_onnx.py, results/profiles/
+  - ONNX Runtime profiler on the A53 (fp32, 4 threads). InterFuser (955 ms/run): decoder >= 50%
+    (6 layers x 411 queries, 400 of them the traffic map), encoder >= 25%, the rest fused feed-forward
+    nodes of the same layers; heads + GRU < 1%. By op: matrix multiplication ~80%, softmax 5%.
+  - TransFuser GPT3 (767 ms/run): matrix multiplication 90%; attention itself is cheap (174 tokens).
+  - => the transformer cost is dense matmul in both models: the most accelerable kind of work.
+
+3.10 InterFuser perception frame in one loop (13:24) - board/interfuser_frame.py
+  - raster + LiDAR DPU + 4 camera DPU runs + host token: 69.6 ms sequential; 65.9 ms with the raster in
+    a second thread overlapping the camera DPU runs (raster fully hidden). Cameras are 88% of the time.
+
+  - Thread scaling of the InterFuser transformer: 1/2/3/4 threads = 3292/1675/1189/947 ms (3.5x on 4
+    cores): the A53s are used well; no CPU headroom is left.
+
+3.11 TransFuser image branch on the DPU (13:20-13:29) - tools/quantize_compile.py, tools/dump_reference.py
+  - New compile targets tf_img_s1..s4, tf_img_cc (RegNetY-032 on the 160x704 image, same stage split as
+    the LiDAR side); --group-split now applies to both encoders (42 grouped convs). Output: build/vai_board_img/.
+    tools/dump_reference.py now also records the image-branch boundaries (image_norm, image_s1..s4,
+    image_s1..s4_fused, image_cc).
+  - Compiled: 0.88 / 2.59 / 9.30 / 1.54 / 0.17 GOP; DPU partition 3/6/14/2/1 (like the LiDAR side).
+  - Board: all 5 stages bit-exact vs quantizer sim (cos vs float >= 0.9997). DPU + CPU sigmoid p50:
+    10.8 / 16.2 / 48.8 / 7.6 / 0.7 ms = 84.0 ms per frame.
+  - TransFuser perception on the DPU side: ~69 ms LiDAR + 84 ms image = ~153 ms, plus the image-side
+    fusion glue (not measured; the image maps are ~1.7x the LiDAR maps). The GPTs (~3-5 s) still dominate.
+
+3.12 TransFuser perception frame in one loop (13:30-13:31) - board/transfuser_frame.py
+  - Raster + LiDAR 5 stages + image 5 stages on the DPU + fused glue for both branches (LiDAR 8x8 and image
+    5x22 GPT anchors; GPT outputs are zero stand-ins), C++ runner, grouped-conv split models.
+  - 185.0 ms p50 per frame: raster 4.5, LiDAR DPU 48.3, image DPU 85.3, LiDAR glue 17.2, image glue 28.9 ms;
+    5.51 W active, 222 mJ/frame above idle (~5.4 fps). Add ~3-5 s for the GPTs on the A53.
+  - --parallel (13:32): the two branches in two threads, joined at every GPT fusion point: 150.7 ms p50
+    (6.6 fps), 5.79 W. Each branch's CPU work overlaps the other branch's DPU work.
+    board/verify_transfuser_parallel.py: final tensors and all 8 GPT anchor sets identical to the
+    sequential schedule on 4 frames.
+
+3.13 InterFuser pipelined on the board (13:34-13:36) - board/interfuser_pipelined.py
+  - Lockstep pipeline (frame n's transformer on the A53 while frame n+1's perception runs on the DPU):
+    959 ms frame period = 1.04 frames/s; perception (84 ms) fully hidden; transformer only +5.5% slower.
+  - Stress test (perception looping continuously): the transformer slows 2.6x (908 -> ~2340 ms), most
+    likely DDR bandwidth contention between DPU and A53. Important for any design that keeps the DPU busy.
+  - My first version of this test used the continuous loop and gave a misleading 0.42 fps; the lockstep
+    version is the realistic number. Both are reported.
+
+3.14 Reports and docs updated
+  - reports/board/dpu_transfuser_2026-11-06.md: sections "Update 2026-11-12" (glue/LUT), "(later)"
+    (C++ runner), "(evening)" (grouped-conv split).
+  - reports/board/system_latency_2026-11-12.md (new): per-part frame cost for both models (incl. the
+    InterFuser camera branch), fp32 and int8 transformers, options for the team.
+  - HANDOFF.txt (day-3 section, file map), docs/support_matrix.md, README.md.
+
+======================================================================
+4. NEW OR CHANGED FILES TODAY
+======================================================================
+  host/glue.h, host/glue.cpp, host/Makefile      fused NHWC glue; -O3 -fno-trapping-math
+  board/xgraph.py                                 sigmoid LUT, buffer reuse, unused-step elimination, lazy VART
+  board/cpp/xgraph_runner.cpp, board/cpp/Makefile C++ graph runner (build on the board: make -C board/cpp)
+  board/xgraph_cpp.py                             ctypes wrapper for libxgraph.so
+  board/run_dpu_transfuser.py                     --runner py|cpp, --glue fused|ref, --no-lut
+  board/run_dpu_interfuser.py                     --runner py|cpp
+  board/bench_gpt_onnx.py                         TransFuser GPT timing (--suffix _int8)
+  board/bench_interfuser_head_onnx.py             InterFuser transformer timing (--suffix _int8)
+  tools/quantize_compile.py                       --group-split (GroupSplitConv, GroupSplitConvBnAct)
+  tools/export_gpt_onnx.py                        TransFuser GPT -> ONNX (+ inputs/outputs for checking)
+  tools/export_interfuser_head_onnx.py            InterFuser transformer + heads -> ONNX
+  tools/quantize_onnx_int8.py                     dynamic int8 quantization + check vs fp32
+  board/check_bench_xmodel.py                     generic xmodel check + timing (camera branch)
+  board/profile_onnx.py                           ONNX Runtime profile by model part and op type
+  board/interfuser_frame.py                       InterFuser perception frame (sequential / --overlap)
+  board/transfuser_frame.py                       TransFuser perception frame (both branches + glue; --parallel)
+  board/verify_transfuser_parallel.py             parallel schedule == sequential schedule check
+  board/interfuser_pipelined.py                   InterFuser perception + transformer pipelined on the board
+  tools/dump_reference.py                         + InterFuser camera tokens (rgb_token_1..4)
+  build/vai_board_rgb/                            InterFuser camera-branch xmodels (if_rgb, if_rgb_center)
+  build/vai_board_img/                            TransFuser image-branch xmodels (tf_img_s1..s4, tf_img_cc)
+  tests/test_host_glue.py                         fused glue tests (bit-identical to reference)
+  tests/test_xgraph_lut.py                        sigmoid LUT == op path (126 cases)
+  build/vai_board_gsplit/                         split-conv TransFuser xmodels
+  build/gpt_onnx/, build/interfuser_head_onnx/    transformer models (fp32 + _int8) and test data
+  results/runs/                                   all of today's board records (2026-11-12 run ids)
+  reports/board/system_latency_2026-11-12.md      new;  reports/board/dpu_transfuser_2026-11-06.md updated
+  HANDOFF.txt (updated), HANDOFF_2026-11-12.txt (this file), docs/support_matrix.md, README.md
+
+======================================================================
+5. HOW TO RERUN TODAY'S MEASUREMENTS
+======================================================================
+  PC:
+    cd ~/Documents/kr260-lidar-accel/kr260-lidar-accel
+    python3 -m pytest -q -p no:warnings tests                         # 259 passed
+    tools/vai.sh tf python tools/quantize_compile.py --model transfuser_2022 --calib 16 --eval 4 \
+        --arch /work/configs/dpu/kr260_board_arch.json --out /work/build/vai_board_gsplit --group-split
+    tools/vai.sh tf python tools/export_gpt_onnx.py --out build/gpt_onnx
+    tools/vai.sh if python tools/export_interfuser_head_onnx.py --out build/interfuser_head_onnx
+    tools/vai.sh if python tools/quantize_compile.py --model interfuser --calib 16 --eval 4 \
+        --arch /work/configs/dpu/kr260_board_arch.json --out /work/build/vai_board_rgb --only if_rgb if_rgb_center
+    tools/vai.sh tf python tools/quantize_compile.py --model transfuser_2022 --calib 16 --eval 4 --group-split \
+        --arch /work/configs/dpu/kr260_board_arch.json --out /work/build/vai_board_img \
+        --only tf_img_s1 tf_img_s2 tf_img_s3 tf_img_s4 tf_img_cc
+    <venv>/bin/python tools/quantize_onnx_int8.py build/gpt_onnx build/interfuser_head_onnx
+  Copy to the board (then sync): the rsync line in HANDOFF.txt section 5, plus
+    rsync -a --relative build/vai_board_gsplit/transfuser_2022/random_seed0/tf_*/{compiled,vectors} kr260:kr260-lidar-accel/
+    rsync -a --relative build/gpt_onnx build/interfuser_head_onnx kr260:kr260-lidar-accel/
+    rsync -a --relative build/vai_board_rgb/interfuser/random_seed0/if_rgb*/{compiled,vectors} kr260:kr260-lidar-accel/
+    rsync -a --relative build/vai_board_img/transfuser_2022/random_seed0/tf_img_*/{compiled,vectors} kr260:kr260-lidar-accel/
+  Board (after load_dpu_overlay.sh):
+    cd ~/kr260-lidar-accel; make -C hls lib; make -C host lib; make -C board/cpp
+    python3 board/run_dpu_transfuser.py check --runner cpp --root build/vai_board_gsplit/transfuser_2022/random_seed0
+    python3 board/run_dpu_transfuser.py bench --runner cpp --root build/vai_board_gsplit/transfuser_2022/random_seed0 \
+        --warmup 10 --measured 100 --power hwmon:ina260_u14 --idle-s 5
+    PYTHONPATH=.pylib python3 board/bench_gpt_onnx.py --dir build/gpt_onnx --threads 4 --power hwmon:ina260_u14 --idle-s 5
+    PYTHONPATH=.pylib python3 board/bench_interfuser_head_onnx.py --threads 4 --power hwmon:ina260_u14 --idle-s 5
+    python3 board/check_bench_xmodel.py --xmodel build/vai_board_rgb/interfuser/random_seed0/if_rgb/compiled/if_rgb.xmodel \
+        --vectors build/vai_board_rgb/interfuser/random_seed0/if_rgb/vectors --tag if_rgb --power hwmon:ina260_u14 --idle-s 5
+    (add --suffix _int8 to the last two for the int8 models)
+  Pull records back: rsync -a kr260:kr260-lidar-accel/results/ results/
+
+======================================================================
+6. OPEN ITEMS / DECISIONS
+======================================================================
+  Team decision (Praneel + Disha)
+  [ ] Where do the transformers run? On the A53: InterFuser ~0.95 s (fp32) / 0.73 s (int8) per frame,
+      TransFuser ~5.3 s / ~3.1 s. Options: keep them on the PC/GPU and send LiDAR tokens from the KR260;
+      a transformer accelerator in the PL; prioritise InterFuser; int8 only after an accuracy check.
+  [x] TransFuser grouped convs on the DPU: solved without a model change (split per group).
+  Praneel
+  [ ] Approve (or not) downloading the public TransFuser 2022 checkpoints (~4.75 GB) for real-weight
+      quantization accuracy - today only ONNX Runtime was approved.
+  [ ] sudo xmutil bootfw_status (last empty board field in the manifest).
+  [ ] Measurement boundaries (latency + power) in manifest/run_manifest.yaml -> enables official runs.
+  [ ] 12 V inline power meter (the board's sensor covers the SOM only).
+  [ ] Free PC disk (31 GB free) before installing Vitis HLS.
+  Disha
+  [ ] Real weights (TransFuser args.txt + checkpoint, InterFuser checkpoint) and CARLA clips.
+  [ ] CARLA LiDAR points per tick (benchmarks use a 30k-point placeholder).
+
+======================================================================
+7. CAVEATS
+======================================================================
+  - Random weights + synthetic inputs everywhere. Bit-exactness and timing are real; accuracy is not measured.
+  - Both camera branches and both perception frames are measured on the board; GPT outputs in the
+    TransFuser frame are zero stand-ins (the GPT cost is measured separately).
+  - The 3 InterFuser 224x224 views run one after another; batching them was not tried.
+  - GPT4 times are extrapolated from one layer (range given). The raster stage is the HLS kernel's C code
+    on the A53, not the FPGA kernel (needs Vitis HLS).
+  - int8 results change the numerics; InterFuser's int8 head looked bad even on random weights.
+  - The PC venv used for int8 quantization is in the session scratch folder (may be cleaned up).
+
+======================================================================
+8. SUGGESTED NEXT STEPS
+======================================================================
+  1. Decide where the transformers run (section 6). This sets the system design more than anything else now.
+  2. If Praneel approves: download the TransFuser checkpoints, rerun dump_reference.py / quantize_compile.py
+     (--group-split) with --weights, and get real quantization accuracy for the LiDAR branch.
+  3. TransFuser host glue is still ~26 ms of the 151 ms parallel frame; NEON-tuning glue_fuse_residual_nhwc
+     or doing the residual add on the DPU (as an eltwise add with the upsampled GPT output) are the next levers.
+  4. Free PC disk, install the matching Vitis HLS, synthesize the raster kernel, and build a bitstream
+     with DPU + raster kernel (replaces the 4-5 ms A53 raster).

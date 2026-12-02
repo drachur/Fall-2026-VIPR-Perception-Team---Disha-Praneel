@@ -1,0 +1,79 @@
+{
+  "run_id": "20261112T182413866624Z_interfuser_perception_seq",
+  "utc": "2026-11-12T18:24:13Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "perception: raster(A53)+lidar dpu+3x cam dpu+center cam dpu+token",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 10,
+  "n_measured": 100,
+  "e2e_ms": {
+    "n": 100,
+    "mean": 69.59303392,
+    "std": 0.14748603182295766,
+    "min": 69.327705,
+    "max": 70.309672,
+    "p50": 69.571432,
+    "p90": 69.76423399999999,
+    "p99": 69.90718453000001
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 100,
+      "mean": 4.260036529999999,
+      "std": 0.052439271989386596,
+      "min": 4.169658,
+      "max": 4.41098,
+      "p50": 4.2536085,
+      "p90": 4.328922,
+      "p99": 4.373459
+    },
+    "cameras_dpu": {
+      "n": 100,
+      "mean": 58.03718418000001,
+      "std": 0.1145099557162119,
+      "min": 57.809098,
+      "max": 58.657914,
+      "p50": 58.018814,
+      "p90": 58.160297,
+      "p99": 58.33633032
+    },
+    "lidar_dpu": {
+      "n": 100,
+      "mean": 6.915810650000001,
+      "std": 0.03538829040837916,
+      "min": 6.870186,
+      "max": 7.053178,
+      "p50": 6.922001,
+      "p90": 6.9679519999999995,
+      "p99": 6.98610352
+    },
+    "host_token": {
+      "n": 100,
+      "mean": 0.2582023799999999,
+      "std": 0.0058994660326425336,
+      "min": 0.252002,
+      "max": 0.284712,
+      "p50": 0.257097,
+      "p90": 0.26348,
+      "p99": 0.2791383
+    }
+  },
+  "fps": 14.369254272626486,
+  "window_s": 6.962460521000001,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.302279999999985,
+    "active_w": 6.570890804597697,
+    "energy_per_frame_mj": 457.53952381749986,
+    "dyn_energy_per_frame_mj": 157.99497731462205,
+    "samples_active": 348,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "random weights; transformer excluded"
+}

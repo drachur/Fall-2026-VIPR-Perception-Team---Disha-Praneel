@@ -1,0 +1,4 @@
+{"video": "VMD_Any_20261019T145207.mkv", "video_start_eastern": "2026-10-19 14:52:07",
+ "square_px": [1920, 1080],
+ "cameras": {"cam03": [0, 0], "cam04": [1920, 0], "cam01": [0, 1080], "cam02": [1920, 1080]},
+ "still_to_grid_scale": 0.5}

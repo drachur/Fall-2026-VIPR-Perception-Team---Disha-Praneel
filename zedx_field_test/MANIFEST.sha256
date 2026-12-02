@@ -1,0 +1,12 @@
+# sha256 of every file in this bundle. 2026-11-20: zed_detect_range.py (empty rows for no-detection frames, --max-depth) and pc/clip.py (--max-depth) updated - NOT yet deployed to the box
+e7cb0aabaf6d1890bc02beee02f48a5ddf1e53dc8ee2f9152c3c94b1b4c7b152  jetson/bench_retrieve.py
+28ccc3203ecb1078b761b21de6b2a59a1c65d37ad9c6beac57a7d9f9b110bddf  jetson/bench_stability.py
+6b11fabb5b2f485f8a4774676b908161515b77bd648dee0ef6c087b175f86c0d  jetson/do_export.py
+0f434d139c294296b84b4958415fa051a10face0ba5f07de9b97bae6d7cc4cc8  jetson/jetson_inventory.sh
+59617e73b5257b0ac9969fc7deb9354ff6ff0e3a9a048e2030f5ed53d231be18  jetson/zed_detect_range.py
+91f567fccdff10d1d9e91c41db8e8eb9ee25075831b7c647711ce6b6cd1530fc  jetson/zed_measure.py
+099466d10b4596af529c86d3aa154f027370ea28747242b62b4f3a5cbc178846  jetson/zed_sensor_diag.py
+08970afa06d1ad4c773ae1e4e44d9471f39307972b6b166008b98b336e800329  jetson/zed_verify.py
+a4cfc1b19bebc51fd8c6667f932465d34a9b414b839fd20e30f9780577b8490e  pc/analyze_measurements.py
+2e8fd19512896316919c2a2dd7913a0a2b68b7b12ff9ca7ce745e3248c894a35  pc/clip.py
+687efe816e853c074603fbe28c01cce0a7f05fc69940b3ec86da4ed350e31ee5  pc/measure.py

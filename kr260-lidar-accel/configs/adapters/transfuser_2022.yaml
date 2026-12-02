@@ -1,0 +1,70 @@
+# Adapter config: TransFuser, 2022 branch, histogram LiDAR path (use_point_pillars = False)
+# Source of truth (pinned commit in manifest/run_manifest.yaml):
+#   team_code_transfuser/data.py            lidar_to_histogram_features()
+#   team_code_transfuser/submission_agent.py prepare_lidar(), tick()
+#   team_code_transfuser/config.py
+# Fields marked VERIFY must be confirmed against the released checkpoint's args.txt
+# (models_2022.zip) before calibration.
+schema_version: 0.1
+model: transfuser_2022
+upstream:
+  repo: https://github.com/autonomousvision/transfuser
+  branch: "2022"
+  commit: 21bdb7eaf3aa9fa95219329883d520b3d48e4892
+
+input:
+  point_fields: [x, y, z]            # CARLA ray_cast gives x,y,z,intensity; intensity is dropped
+  point_dtype: float32
+  max_points: null                   # histogram path has no cap (max_lidar_points=40000 is PointPillars only)
+  sensor_mount: {x: 1.3, y: 0.0, z: 2.5, roll: 0.0, pitch: 0.0, yaw: -90.0}   # config.lidar_pos / lidar_rot
+  frame: carla_lidar_sensor          # left-handed CARLA sensor frame, then y negated (below)
+
+timing:
+  update_every_n_ticks: 1            # prepare_lidar() runs on every agent tick
+  sweep_accumulation: none           # VERIFY: single CARLA lidar callback per tick; record CARLA rotation_frequency
+
+pre_transform:
+  negate_y: true                     # lidar[:, 1] *= -1
+  rigid_2d: null
+
+raster:
+  x_range: [-16.0, 16.0]             # meters, bins over point x
+  y_range: [-32.0, 0.0]              # meters, bins over point y (after negation)
+  x_bins: 256                        # linspace(-16, 16, 257)  -> 0.125 m
+  y_bins: 256                        # linspace(-32, 0, 257)   -> 0.125 m
+  binning: numpy_histogramdd         # half-open bins, last bin closed on the right; out-of-range dropped
+  height_split:
+    threshold: -2.3                  # z in sensor frame
+    below: "z <= threshold"
+    above: "z >  threshold"
+    compare_dtype: float32                # points are float32 from CARLA, so numpy compares in float32 (VERIFY dtype in tick())
+  count_clip: 5                      # hist_max_per_pixel
+  scale: 0.2                         # 1 / hist_max_per_pixel
+
+output:
+  channels: [above, below]           # np.stack([above, below])
+  layout: CHW
+  spatial_transform: rot90_cw        # np.rot90(features, -1, axes=(1, 2))
+  shape: [2, 256, 256]
+  dtype: float32
+  value_set: "{0, 0.2, 0.4, 0.6, 0.8, 1.0}"
+  extra_channels:
+    target_point_image:              # appended after LiDAR channels when enabled
+      enabled: VERIFY                # config default False; args.txt of checkpoint may set 1
+      source: data.draw_target_point()  # 256x256 circle, radius 5, thickness 3, /255
+
+downstream:
+  consumer: LidarEncoder (timm regnety_032, VERIFY via args.txt; repo default resnet18)
+  fused: true                        # GPT fusion with image branch after s1, s2, s3, s4
+  boundary_tensors:                  # tensors to dump for equivalence checks (B=1)
+    - {name: lidar_bev,  shape: [1, 2, 256, 256]}
+    - {name: lidar_s1,   shape: [1, 72, 64, 64]}
+    - {name: lidar_s2,   shape: [1, 216, 32, 32]}
+    - {name: lidar_s3,   shape: [1, 576, 16, 16]}
+    - {name: lidar_s4,   shape: [1, 1512, 8, 8]}
+    - {name: pred_wp,    shape: [1, 4, 2]}   # VERIFY pred_len from config
+
+quantization:
+  input_scale: null                  # filled after vai_q calibration (fix_pos of lidar_bev)
+  calibration_split: null            # provided by Disha, versioned in run manifest
+  weights: null                      # checkpoint path + sha256

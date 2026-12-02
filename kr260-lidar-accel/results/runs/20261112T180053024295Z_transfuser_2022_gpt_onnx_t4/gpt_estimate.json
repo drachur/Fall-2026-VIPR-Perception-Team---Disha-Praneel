@@ -1,0 +1,24 @@
+{
+ "run_id": "20261112T180053024295Z_transfuser_2022_gpt_onnx_t4",
+ "threads": 4,
+ "mean_ms": {
+  "gpt1": 96.0703162,
+  "gpt2": 223.5416631,
+  "gpt3": 827.5266193000001,
+  "gpt3_l1": 169.17098729999998,
+  "gpt4_l1": 686.5595436
+ },
+ "gpt3_scaling_check": {
+  "gpt3_full": 827.5266193000001,
+  "8x_gpt3_l1": 1353.3678983999998,
+  "ratio": 0.6114572543639699
+ },
+ "gpt4_full_estimate_ms": 4112.1429911625,
+ "gpt4_upper_bound_8x_l1_ms": 5492.4763488,
+ "all_four_gpt_estimate_ms": 5259.2815897625005,
+ "power": {
+  "source": "hwmon:ina260_u14 (power1_input[uW])",
+  "idle_w": 4.299159999999985,
+  "active_w": 5.535774225774222
+ }
+}

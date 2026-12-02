@@ -1,0 +1,69 @@
+{
+  "run_id": "20261106T192415497755Z_interfuser_dpu_frontend",
+  "utc": "2026-11-06T19:24:15Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "raster=c_kernel_i8(A53);lidar=dpu(B4096);token=host",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "032a9d5e07ae7e32a53d58b5f291fa0902e658029783da0ec26cfa9481b9443f",
+  "n_warmup": 20,
+  "n_measured": 300,
+  "e2e_ms": {
+    "n": 300,
+    "mean": 11.486887276666664,
+    "std": 0.09771964818611896,
+    "min": 11.316097,
+    "max": 12.346167,
+    "p50": 11.476194499999998,
+    "p90": 11.576947,
+    "p99": 11.730326519999998
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 300,
+      "mean": 4.151964086666666,
+      "std": 0.06908492619322172,
+      "min": 4.056595,
+      "max": 4.909973,
+      "p50": 4.145261,
+      "p90": 4.218692,
+      "p99": 4.3113435
+    },
+    "dpu_lidar": {
+      "n": 300,
+      "mean": 6.904211383333334,
+      "std": 0.04473422641549791,
+      "min": 6.827819,
+      "max": 7.158372,
+      "p50": 6.9053545,
+      "p90": 6.960909,
+      "p99": 6.995391189999999
+    },
+    "host_token": {
+      "n": 300,
+      "mean": 0.35728623333333315,
+      "std": 0.01982301880729413,
+      "min": 0.328213,
+      "max": 0.448914,
+      "p50": 0.359468,
+      "p90": 0.380749,
+      "p99": 0.4221604099999999
+    }
+  },
+  "fps": 87.05578595093398,
+  "window_s": 3.454794564,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.309159999999983,
+    "active_w": 5.646473988439306,
+    "energy_per_frame_mj": 65.02958640218331,
+    "dyn_energy_per_frame_mj": 15.40537792416271,
+    "samples_active": 173,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "4 synthetic clouds cycled; random weights; PYNQ DPU overlay (pynq-dpu 2.5) loaded via board/load_dpu_overlay.sh"
+}

@@ -1,0 +1,66 @@
+{
+ "in_fix_point": 6,
+ "out_fix_point": 11,
+ "frames": [
+  {
+   "frame": "00",
+   "raster_int8_exact": true,
+   "dpu_vs_quantsim": {
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 12544
+   },
+   "dpu_vs_float": {
+    "cosine": 0.9998598434766779,
+    "rel_l2": 0.01687457163424889
+   },
+   "token_vs_float_rel_l2": 0.00959249958395958
+  },
+  {
+   "frame": "01",
+   "raster_int8_exact": true,
+   "dpu_vs_quantsim": {
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 12544
+   },
+   "dpu_vs_float": {
+    "cosine": 0.9995215284322475,
+    "rel_l2": 0.030930811464252046
+   },
+   "token_vs_float_rel_l2": 0.008926697075366974
+  },
+  {
+   "frame": "02",
+   "raster_int8_exact": true,
+   "dpu_vs_quantsim": {
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 12544
+   },
+   "dpu_vs_float": {
+    "cosine": 0.9998540932154081,
+    "rel_l2": 0.01720445524960473
+   },
+   "token_vs_float_rel_l2": 0.01001044176518917
+  },
+  {
+   "frame": "03",
+   "raster_int8_exact": true,
+   "dpu_vs_quantsim": {
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 12544
+   },
+   "dpu_vs_float": {
+    "cosine": 0.9998750020888515,
+    "rel_l2": 0.01601482471956811
+   },
+   "token_vs_float_rel_l2": 0.010737815871834755
+  }
+ ]
+}

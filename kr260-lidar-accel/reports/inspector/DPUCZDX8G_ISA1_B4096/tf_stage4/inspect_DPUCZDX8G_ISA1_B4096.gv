@@ -1,0 +1,93 @@
+digraph TFStage {
+	input_0 [label="type:nndct_input
+name:TFStage::input_0
+assigned device:user
+out shape:[[1, 16, 16, 576]]" color=black]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.3" [label="type:nndct_conv2d
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.3
+assigned device:dpu
+out shape:[[1, 16, 16, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/1353" [label="type:nndct_relu
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/1353
+assigned device:dpu
+out shape:[[1, 16, 16, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.7" [label="type:nndct_conv2d
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.7
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382" [label="type:nndct_relu
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382_sink_transpose_0" [label="type:nndct_permute
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382_sink_transpose_0
+assigned device:cpu
+out shape:[[1, 1512, 8, 8]]" color=red]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421" [label="type:aten::mean
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421
+assigned device:cpu
+out shape:[[1, 1512, 1, 1]]" color=red]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421_swim_transpose_0" [label="type:nndct_reshape
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421_swim_transpose_0
+assigned device:cpu
+out shape:[[1, 1, 1, 1512]]" color=red]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.11" [label="type:nndct_conv2d
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.11
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ReLU[act]/1444" [label="type:nndct_relu
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ReLU[act]/1444
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.13" [label="type:nndct_conv2d
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.13
+assigned device:dpu
+out shape:[[1, 1, 1, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Sigmoid[gate]/ret.15" [label="type:nndct_sigmoid
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Sigmoid[gate]/ret.15
+assigned device:cpu
+out shape:[[1, 1, 1, 1512]]" color=red]
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ret.17" [label="type:nndct_elemwise_mul
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ret.17
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.19" [label="type:nndct_conv2d
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.19
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.23" [label="type:nndct_conv2d
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.23
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ret.27" [label="type:nndct_elemwise_add
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ret.27
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFStage/RegStage[body]/Bottleneck[b1]/ReLU[act3]/ret" [label="type:nndct_relu
+name:TFStage::TFStage/RegStage[body]/Bottleneck[b1]/ReLU[act3]/ret
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	return_0 [label="type:nndct_return
+name:TFStage::return_0
+assigned device:user
+out shape:[]" color=black]
+	input_0 -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.3"
+	input_0 -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.23"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.3" -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/1353"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/1353" -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.7"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.7" -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ret.17"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382" -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382_sink_transpose_0"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/1382_sink_transpose_0" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421_swim_transpose_0"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/1421_swim_transpose_0" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.11"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.11" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ReLU[act]/1444"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ReLU[act]/1444" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.13"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.13" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Sigmoid[gate]/ret.15"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/Sigmoid[gate]/ret.15" -> "TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ret.17"
+	"TFStage/RegStage[body]/Bottleneck[b1]/SEModule[se]/ret.17" -> "TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.19"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.19" -> "TFStage/RegStage[body]/Bottleneck[b1]/ret.27"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.23" -> "TFStage/RegStage[body]/Bottleneck[b1]/ret.27"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ret.27" -> "TFStage/RegStage[body]/Bottleneck[b1]/ReLU[act3]/ret"
+	"TFStage/RegStage[body]/Bottleneck[b1]/ReLU[act3]/ret" -> return_0
+}

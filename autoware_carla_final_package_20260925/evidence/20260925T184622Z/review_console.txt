@@ -1,0 +1,128 @@
+[INFO] [1790362511.308554204] [rosbag2_storage]: Opened database '/home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/rosbag/rosbag_0.db3' for READ_ONLY.
+[INFO] [1790362511.717561263] [rosbag2_storage]: Opened database '/home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/rosbag/rosbag_0.db3' for READ_ONLY.
+AUTOWARE-CARLA RECORDED RUN REVIEW
+Generated (UTC): 2026-09-25T18:55:13.383124+00:00
+Bag: /home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/rosbag
+Recorded duration: 239.282 s; messages: 110114; topics: 16
+This is an offline evidence review, not a full smoke-test PASS.
+
+FUNCTIONAL EVIDENCE
+Autonomous control enabled and stable: YES
+Arrival after autonomous engagement: YES
+Localization initialized throughout review interval: YES
+Functional driving evidence: PRESENT
+Review interval: +63.861 to +139.468 recorded seconds; first stable autonomous mode through first arrival (or recording end)
+Peak absolute longitudinal speed in interval: 3.063 m/s (11.03 km/h)
+Last recorded longitudinal speed: 0.0000 m/s
+Non-finite velocity samples: 0
+Local/remote mode or disabled Autoware control in interval: 0 state sample(s)
+Non-normal/unknown fail-safe state in interval: 2 state sample(s)
+Fail-safe sample counts are not counts of distinct emergency episodes.
+
+PERIODIC TOPICS
+Rates use first/last bag receipt timestamps, not simulation-clock timestamps; they are not configured-rate compliance checks.
+/localization/kinematic_state: 3549 messages; 14.835 Hz
+/planning/trajectory: 1775 messages; 7.418 Hz
+/control/command/control_cmd: 3553 messages; 14.850 Hz
+/vehicle/status/velocity_status: 3549 messages; 14.835 Hz
+
+RECORDED GOAL POSES
+Quaternions are x,y,z,w; positions are x,y,z in the stated ROS frame.
++0.075s frame='map' position=(354.42169189453125, -1.4429149627685547, 0.0) orientation=(0.0, 0.0, -0.09254085821743083, 0.9957088879589161)
+
+STATE TIMELINE (ENTIRE RECORDING)
++    0.245s /localization/initialization_state: INITIALIZED
++    0.248s /api/routing/state: SET
++    0.250s /api/operation_mode/state: STOP enabled=True transition=False
++    0.253s /api/motion/state: STOPPED
++    0.256s /api/localization/initialization_state: INITIALIZED
++    0.258s /api/fail_safe/mrm_state: NORMAL behavior=NONE
++    5.959s /api/operation_mode/state: STOP enabled=True transition=False
++    6.251s /api/operation_mode/state: STOP enabled=True transition=False
++   13.926s /api/operation_mode/state: STOP enabled=True transition=False
++   14.161s /api/operation_mode/state: STOP enabled=True transition=False
++   51.246s /api/operation_mode/state: STOP enabled=True transition=False
++   51.522s /api/operation_mode/state: STOP enabled=True transition=False
++   63.710s /api/operation_mode/state: AUTONOMOUS enabled=True transition=True
++   63.861s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++   65.231s /api/motion/state: MOVING
++   67.833s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++   88.122s /api/fail_safe/mrm_state: MRM_OPERATING behavior=EMERGENCY_STOP
++   88.259s /api/fail_safe/mrm_state: NORMAL behavior=NONE
++  128.956s /api/fail_safe/mrm_state: MRM_OPERATING behavior=EMERGENCY_STOP
++  129.083s /api/fail_safe/mrm_state: NORMAL behavior=NONE
++  130.183s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++  131.398s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++  135.572s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++  136.915s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++  138.236s /api/operation_mode/state: AUTONOMOUS enabled=True transition=False
++  139.468s /api/routing/state: ARRIVED
++  139.517s /api/motion/state: STOPPED
++  139.518s /api/operation_mode/state: STOP enabled=True transition=True
++  139.784s /api/operation_mode/state: STOP enabled=True transition=False
++  206.894s /api/operation_mode/state: STOP enabled=True transition=False
++  207.162s /api/operation_mode/state: STOP enabled=True transition=False
++  219.775s /api/operation_mode/state: STOP enabled=True transition=False
++  220.056s /api/operation_mode/state: STOP enabled=True transition=False
++  230.353s /api/operation_mode/state: STOP enabled=True transition=False
++  230.623s /api/operation_mode/state: STOP enabled=True transition=False
+
+NON-OK DIAGNOSTICS DURING REVIEW INTERVAL
+Counts represent status samples, not distinct incidents.
+ERROR '/adapi/node/manual/local: heartbeat' hardware='': 46 samples, +65.442 to +136.633s
+  no data
+ERROR '/adapi/node/manual/remote: heartbeat' hardware='': 53 samples, +64.120 to +137.975s
+  no data
+ERROR '/adapi/node/vehicle_door: state' hardware='none': 52 samples, +64.120 to +137.975s
+  The door status is unknown.
+ERROR 'control_validator: control_validation_latency' hardware='control_validator': 1 samples, +129.082 to +129.082s
+  The latency is larger than expected value.
+WARN 'gyro_bias_scale_validator: gyro_bias_scale_validator' hardware='gyro_bias_scale_validator': 411 samples, +63.995 to +125.700s
+  Covariance is high, scale estimation hasn't been updated for a while
+WARN 'localization: ekf_localizer' hardware='ekf_localizer': 4 samples, +87.871 to +128.685s
+  [WARN]twist topic is delay; [WARN]mahalanobis distance of twist topic is large
+
+WARN/ERROR/FATAL CONSOLE LOGS DURING REVIEW INTERVAL
+Log severity alone does not establish a critical system fault.
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Acceleration change limit by longitudinal jerk: constraint(delta)=±0.000 [m/s^2], input_acc=-0.000 [m/s^2], output_acc=0.002 [m/s^2]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Acceleration change limit by longitudinal jerk: constraint(delta)=±0.000 [m/s^2], input_acc=-0.003 [m/s^2], output_acc=-0.005 [m/s^2]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Acceleration change limit by longitudinal jerk: constraint(delta)=±0.000 [m/s^2], input_acc=-0.006 [m/s^2], output_acc=-0.005 [m/s^2]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Acceleration change limit by longitudinal jerk: constraint(delta)=±0.000 [m/s^2], input_acc=-0.044 [m/s^2], output_acc=-0.036 [m/s^2]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Acceleration change limit by longitudinal jerk: constraint(delta)=±0.000 [m/s^2], input_acc=-3.404 [m/s^2], output_acc=-3.404 [m/s^2]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Acceleration change limit by longitudinal jerk: constraint(delta)=±0.000 [m/s^2], input_acc=0.007 [m/s^2], output_acc=0.005 [m/s^2]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Steering angle change rate limit: constraint(delta)=±0.000 [rad], input_steer=0.015 [rad], output_steer=0.015 [rad]
+ERROR control.vehicle_cmd_gate (4 messages): [VehicleCmdFilter] Steering angle change rate limit: constraint(delta)=±0.050 [rad], input_steer=-0.000 [rad], output_steer=-0.000 [rad]
+ERROR control.vehicle_cmd_gate (3 messages): [VehicleCmdFilter] Steering angle change rate limit: constraint(delta)=±0.050 [rad], input_steer=0.000 [rad], output_steer=0.000 [rad]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Steering angle change rate limit: constraint(delta)=±0.050 [rad], input_steer=0.001 [rad], output_steer=0.001 [rad]
+ERROR control.vehicle_cmd_gate (5 messages): [VehicleCmdFilter] Velocity change limit by longitudinal acceleration: constraint(delta)=±0.000 [m/s], input_vel=2.778 [m/s], output_vel=2.778 [m/s]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Velocity change limit by longitudinal acceleration: constraint(delta)=±0.250 [m/s], input_vel=0.250 [m/s], output_vel=0.250 [m/s]
+ERROR control.vehicle_cmd_gate (1 messages): [VehicleCmdFilter] Velocity change limit by longitudinal acceleration: constraint(delta)=±0.250 [m/s], input_vel=0.251 [m/s], output_vel=0.640 [m/s]
+WARN control.vehicle_cmd_gate (2 messages): Emergency!
+WARN logging_diag_graph (2 messages): The target mode is not available for the following reasons:
+- /autoware/modes/autonomous WARN 
+    - /autoware/localization WARN 
+        - [anonymous group] WARN 
+            - /autoware/localization/sensor_fusion_status WARN 
+
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1156.250017229
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1161.300017304
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1166.300017379
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1171.350017454
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1176.400017529
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1181.350017603
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1186.400017678
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1191.500017754
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1196.600017830
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1201.550017904
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1206.550017978
+WARN sensing.lidar.crop_box_filter_self (1 messages): Invalid PointCloud: is_dense is false. The point cloud should be organized (dense) and contain only valid points. This will be an ERROR starting in 2026 JulyFrame: 'velodyne_top', Stamp: 1211.550018053
+WARN system.mrm_handler (2 messages): EMERGENCY_STOP is canceled.
+WARN system.mrm_handler (2 messages): EMERGENCY_STOP is operated.
+
+LIMITS OF THIS REVIEW
+Video, collision absence, diagnostic graph structure, rate thresholds, timing gaps, and second-person reproduction are not established here.
+Diagnostics already active before the interval may not be repeated within it; diagnostic graph state requires a separate check.
+Review any fail-safe activity or ERROR/STALE diagnostic statuses before calling this a clean run.
+Only the first stable autonomous-to-arrival interval is assessed; the full state timeline is retained above.
+
+Saved report: /home/ugrad/autoware_carla_deliverables/evidence/20260925T184622Z/run_review_20260925T185513_383124Z.txt

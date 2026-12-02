@@ -1,0 +1,23 @@
+{
+ "frames_from": "/home/ugrad/Documents/Codex/2026-11-12/i-x20/outputs/TransFuser-diagnostic-pair-dusqg9/board/policy-inputs",
+ "bytes_in": 196608,
+ "bytes_out": 294912,
+ "echo_only": {
+  "frames": 200,
+  "startup_s": 0.5999409980140626,
+  "p50_ms": 6.734727066941559,
+  "p90_ms": 7.358843961264938,
+  "p99_ms": 7.583104384830221,
+  "mean_ms": 6.824073595344089,
+  "max_ms": 7.729904958978295
+ },
+ "worker": {
+  "frames": 200,
+  "startup_s": 1.2353429259965196,
+  "p50_ms": 13.089039479382336,
+  "p90_ms": 13.357921037822962,
+  "p99_ms": 13.889648910844699,
+  "mean_ms": 13.108221193542704,
+  "max_ms": 14.021113980561495
+ }
+}

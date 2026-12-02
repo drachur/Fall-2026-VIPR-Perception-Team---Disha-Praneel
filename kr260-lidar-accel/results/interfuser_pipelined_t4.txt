@@ -1,0 +1,4 @@
+lockstep:   perception 84.0 ms, transformer 958.4 ms, frame period 959.1 ms -> 1.04 frames/s
+alone:      perception 69.1 ms/frame, transformer 908.4 ms/frame
+continuous perception load (stress, unrealistic): perception 76.1 ms/frame, transformer 2342.0 ms/frame
+  (under continuous perception load the transformer runs at 0.42 frames/s)

@@ -1,0 +1,49 @@
+{
+  "run_id": "20261112T180603014635Z_interfuser_head_onnx_t1",
+  "utc": "2026-11-12T18:06:03Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "head=onnxruntime-1.16.3 CPU, 1 threads (A53), fp32",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 3,
+  "n_measured": 30,
+  "e2e_ms": {
+    "n": 30,
+    "mean": 3314.6477524999996,
+    "std": 39.76795845669878,
+    "min": 3288.741327,
+    "max": 3398.609802,
+    "p50": 3292.1926045,
+    "p90": 3389.7206,
+    "p99": 3396.73910683
+  },
+  "stages_ms": {
+    "transformer_heads": {
+      "n": 30,
+      "mean": 3314.5969806000007,
+      "std": 39.76518543547537,
+      "min": 3288.692467,
+      "max": 3398.558092,
+      "p50": 3292.1418095,
+      "p90": 3389.6698211000003,
+      "p99": 3396.68744294
+    }
+  },
+  "fps": 0.30169118249315396,
+  "window_s": 99.44130194,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.569879999999988,
+    "active_w": 4.730162912308867,
+    "energy_per_frame_mj": 15679.16644455915,
+    "dyn_energy_per_frame_mj": 531.3392142402847,
+    "samples_active": 4972,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "random weights; encoder 6 + decoder 6 layers + GRU waypoints + heads"
+}

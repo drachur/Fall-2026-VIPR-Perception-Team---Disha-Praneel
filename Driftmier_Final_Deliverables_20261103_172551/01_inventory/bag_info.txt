@@ -1,0 +1,24 @@
+
+Files:             run_compressed_20260713_132420_0.mcap
+Bag size:          23.0 GiB
+Storage id:        mcap
+Duration:          448.199278802s
+Start:             Jul 13 2026 13:24:51.532750429 (1783963491.532750429)
+End:               Jul 13 2026 13:32:19.732029231 (1783963939.732029231)
+Messages:          401149
+Topic information: Topic: /oxts/ncom | Type: oxts_msgs/msg/Ncom | Count: 44819 | Serialization Format: cdr
+                   Topic: /oxts/velocity | Type: geometry_msgs/msg/TwistStamped | Count: 44820 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 2 | Serialization Format: cdr
+                   Topic: /cam_front/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 4482 | Serialization Format: cdr
+                   Topic: /cam_left/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 4482 | Serialization Format: cdr
+                   Topic: /cam_front/image_rect | Type: sensor_msgs/msg/CompressedImage | Count: 4482 | Serialization Format: cdr
+                   Topic: /lidar/metadata | Type: std_msgs/msg/String | Count: 1 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 134467 | Serialization Format: cdr
+                   Topic: /cam_left/image_rect | Type: sensor_msgs/msg/CompressedImage | Count: 4482 | Serialization Format: cdr
+                   Topic: /cam_right/image_rect | Type: sensor_msgs/msg/CompressedImage | Count: 4482 | Serialization Format: cdr
+                   Topic: /cam_right/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 4482 | Serialization Format: cdr
+                   Topic: /lidar/imu | Type: sensor_msgs/msg/Imu | Count: 56026 | Serialization Format: cdr
+                   Topic: /lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 4482 | Serialization Format: cdr
+                   Topic: /oxts/fix | Type: sensor_msgs/msg/NavSatFix | Count: 44820 | Serialization Format: cdr
+                   Topic: /oxts/imu | Type: sensor_msgs/msg/Imu | Count: 44820 | Serialization Format: cdr
+

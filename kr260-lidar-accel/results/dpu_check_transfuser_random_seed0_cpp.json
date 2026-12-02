@@ -1,0 +1,212 @@
+{
+ "tf_s1": {
+  "n_dpu": 3,
+  "n_cpu": 3,
+  "frames": [
+   {
+    "frame": "00",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 294912,
+    "cos_vs_float": 0.999245532254892,
+    "cos_quantsim_vs_float": 0.999245532254892
+   },
+   {
+    "frame": "01",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 294912,
+    "cos_vs_float": 0.9989918462279292,
+    "cos_quantsim_vs_float": 0.9989918462279292
+   },
+   {
+    "frame": "02",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 294912,
+    "cos_vs_float": 0.9980858298195041,
+    "cos_quantsim_vs_float": 0.9980858298195041
+   },
+   {
+    "frame": "03",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 294912,
+    "cos_vs_float": 0.9993493327845027,
+    "cos_quantsim_vs_float": 0.9993493327845027
+   }
+  ]
+ },
+ "tf_s2": {
+  "n_dpu": 6,
+  "n_cpu": 6,
+  "frames": [
+   {
+    "frame": "00",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 221184,
+    "cos_vs_float": 0.9998028513922044,
+    "cos_quantsim_vs_float": 0.9998028513922044
+   },
+   {
+    "frame": "01",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 221184,
+    "cos_vs_float": 0.9998019749537733,
+    "cos_quantsim_vs_float": 0.9998019749537733
+   },
+   {
+    "frame": "02",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 221184,
+    "cos_vs_float": 0.9998033282004162,
+    "cos_quantsim_vs_float": 0.9998033282004162
+   },
+   {
+    "frame": "03",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 221184,
+    "cos_vs_float": 0.9998036624332799,
+    "cos_quantsim_vs_float": 0.9998036624332799
+   }
+  ]
+ },
+ "tf_s3": {
+  "n_dpu": 14,
+  "n_cpu": 14,
+  "frames": [
+   {
+    "frame": "00",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 147456,
+    "cos_vs_float": 0.9998759443090199,
+    "cos_quantsim_vs_float": 0.9998759443090199
+   },
+   {
+    "frame": "01",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 147456,
+    "cos_vs_float": 0.9998767974392625,
+    "cos_quantsim_vs_float": 0.9998767974392625
+   },
+   {
+    "frame": "02",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 147456,
+    "cos_vs_float": 0.9998761802992313,
+    "cos_quantsim_vs_float": 0.9998761802992313
+   },
+   {
+    "frame": "03",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 147456,
+    "cos_vs_float": 0.9998760015500876,
+    "cos_quantsim_vs_float": 0.9998760015500876
+   }
+  ]
+ },
+ "tf_s4": {
+  "n_dpu": 2,
+  "n_cpu": 2,
+  "frames": [
+   {
+    "frame": "00",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 96768,
+    "cos_vs_float": 0.9998481140895981,
+    "cos_quantsim_vs_float": 0.9998481140895981
+   },
+   {
+    "frame": "01",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 96768,
+    "cos_vs_float": 0.9998492456978565,
+    "cos_quantsim_vs_float": 0.9998492456978565
+   },
+   {
+    "frame": "02",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 96768,
+    "cos_vs_float": 0.9998481620246304,
+    "cos_quantsim_vs_float": 0.9998481620246304
+   },
+   {
+    "frame": "03",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 96768,
+    "cos_vs_float": 0.9998492622444404,
+    "cos_quantsim_vs_float": 0.9998492622444404
+   }
+  ]
+ },
+ "tf_cc": {
+  "n_dpu": 1,
+  "n_cpu": 1,
+  "frames": [
+   {
+    "frame": "00",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 32768,
+    "cos_vs_float": 0.9998883982572054,
+    "cos_quantsim_vs_float": 0.9998883982572054
+   },
+   {
+    "frame": "01",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 32768,
+    "cos_vs_float": 0.9998894038472437,
+    "cos_quantsim_vs_float": 0.9998894038472437
+   },
+   {
+    "frame": "02",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 32768,
+    "cos_vs_float": 0.9998882347815452,
+    "cos_quantsim_vs_float": 0.9998882347815452
+   },
+   {
+    "frame": "03",
+    "exact_frac": 1.0,
+    "max_lsb": 0,
+    "n_off_by_1": 0,
+    "n": 32768,
+    "cos_vs_float": 0.9998888390569707,
+    "cos_quantsim_vs_float": 0.9998888390569707
+   }
+  ]
+ }
+}

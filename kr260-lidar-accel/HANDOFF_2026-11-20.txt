@@ -1,0 +1,140 @@
+HANDOFF - 2026-11-20 (day 5) - KR260 reusable LiDAR accelerator (Praneel)
+Project folder: ~/Documents/kr260-lidar-accel/kr260-lidar-accel/   (all paths below are relative to it)
+Board copy:     ~/kr260-lidar-accel on the KR260   (ssh kr260)
+Earlier days: HANDOFF_2026-11-06.txt, HANDOFF_2026-11-12.txt, HANDOFF_2026-11-19.txt.
+Cumulative: HANDOFF.txt (updated today). This file covers today only.
+
+======================================================================
+1. SUMMARY
+======================================================================
+Vitis 2022.1 (Vitis, Vitis HLS, Vivado) is now installed on this PC in /tools/Xilinx. 2022.1 matches
+AMD's KR260 DPU reference flow. Today's session was short (about 30 minutes) and did the one item that
+had been blocked on it: Vitis HLS synthesis and RTL co-simulation of the LiDAR -> BEV raster kernel.
+
+  - C simulation in Vitis HLS: 52/52 cases byte-exact vs upstream (both models, u8 and int8 fp 4-7).
+  - Synthesis for xck26-sfvc784-2LV-c at 300 MHz: estimated 3.24 ns (about 309 MHz, HLS estimate only,
+    no place-and-route yet). 68 BRAM18 (23 %), 30 DSP (2 %), 10.6 k FF (4 %), 15.7 k LUT (13 %).
+  - RTL co-simulation (xsim, Verilog): PASS, 4/4 dense cases byte-exact (69,600 points each:
+    TransFuser u8 and int8 fp 6, InterFuser u8 and int8 fp 5). This is the first proof that the
+    histogram read-modify-write forwarding logic is correct in RTL, which C simulation cannot show.
+  - Kernel exported as a Vitis .xo.
+  - BUT it is not faster than the A53 yet: measured 1.01-1.11 M cycles = 3.4-3.7 ms per frame at
+    300 MHz, vs 3.0 ms for the same C code on the A53. The limit is AXI traffic, not compute (section 3).
+
+Nothing was committed or pushed. Nothing is running on the PC or the board.
+
+======================================================================
+2. BOARD STATE AND RULES
+======================================================================
+  - The board was not touched today. State as of 2026-11-19: on, DPU overlay loaded, idle.
+  - After every board reboot: ssh -t kr260 'sudo bash ~/kr260-lidar-accel/board/load_dpu_overlay.sh'
+    (sudo password typed by you; without it VART reprograms the PL and the board hard-locks).
+  - The board copy of hls/ is now out of date (old testbench and depth pragma). Harmless for the board
+    (it only builds the CPU kernel from it); sync with the rsync line in HANDOFF.txt when convenient.
+    NEVER use rsync --delete (Disha's worker files live on the board).
+
+======================================================================
+3. WHAT WAS DONE TODAY (in order)
+======================================================================
+3.1 Located the install: /tools/Xilinx/{Vitis,Vitis_HLS,Vivado}/2022.1/settings64.sh.
+
+3.2 First HLS run (build/hls_2022.1/, run_all.tcl):
+  - csim 52/52 PASS; csynth OK; cosim FAILED 0/4 in its C stage.
+  - Cause: the m_axi depth for pts was 160000 floats, but the dense cases are 69,600 points x 4 floats =
+    278,400. The cosim wrapper copies only depth elements, so points were lost. (Hardware unaffected.)
+  - Fix: hls/bev_raster.cpp depth 160000 -> 280000, with a comment saying why.
+
+3.3 Second run: cosim crashed (SIGSEGV) in its C stage.
+  - Cause: the cosim wrapper copies depth elements through every pointer; the testbench allocated
+    exact-size buffers (e.g. InterFuser output is 150,528 bytes, depth 262,144), so it read past them.
+  - Fix: hls/tb_bev_raster.cpp pads the point buffer to 280,000 floats and the output buffer to 262,144
+    bytes, compares only the real tensor, and now also FAILS a case if anything is written past the
+    output tensor (padding must stay 0xAB). make -C hls csim and csim-fma: still 52/52.
+
+3.4 Third run: everything passes.
+  - cosim PASS on the 4 dense cases (about 11 minutes of xsim).
+  - Measured latency (cosim report): min 1,014,181 / avg 1,060,999 / max 1,107,813 cycles
+    (TransFuser about 3.38 ms, InterFuser about 3.69 ms at 300 MHz).
+  - export.xo: build/hls_2022.1/bev_raster_prj/sol_k26/impl/export.xo
+    sha256 9035a143731211ada031a95dd017c95ac9caea5bee463b4db94b8001ac95da19
+
+3.5 Why it is slow (from the synthesis log and the measured cycles)
+  Loop pipelining achieved:
+    header (26 words)          II 1
+    bin edges                  II 2   (two reads per iteration on gmem1; 588 cycles, negligible)
+    clear (2 x 65,536 cells)   II 1   (65,538 cycles)
+    accumulate (per point)     II 3   <- target was 1
+    write out (H x W x C)      II 1   (in schedule; but see below)
+  - Accumulate: x, y, z of each point are three separate 32-bit reads on the one gmem0 port. HLS bursts
+    only those 3 words per point, not across points, so at best one point every 3 cycles. The
+    read-modify-write forwarding is NOT the limit.
+  - Write out: the output writes do not burst at all ("missed bursts"). From the TransFuser/InterFuser
+    difference (+93.6 k cycles for +19.4 k output bytes) each output byte costs about 4.8 cycles.
+  - Points cost about 4.6 cycles each in total.
+  - Caveat: these are cycles in the cosim AXI memory model; real DDR on the KR260 may differ.
+  Schedule-only estimate if every access were one beat: about 405 k / 425 k cycles = 1.35 / 1.42 ms
+  (TransFuser / InterFuser); with the accumulate loop at II 1, about 0.89 / 0.95 ms.
+
+3.6 Documentation: reports/hls/raster_hls_2022.1_2026-11-20.md (full results); HANDOFF.txt section 3.6,
+  section 7 (tools note), next step 5 and the disk/Vitis open item updated.
+
+======================================================================
+4. NEW OR CHANGED FILES TODAY
+======================================================================
+  hls/bev_raster.cpp                         pts m_axi depth 160000 -> 280000 (+ comment); no logic change
+  hls/tb_bev_raster.cpp                      buffers padded to the depth pragmas; out-of-bounds write check
+  build/hls_2022.1/                          Vitis HLS 2022.1 project
+    run_all.tcl                              csim (52 cases) + csynth + cosim (4 dense cases) + export .xo
+    run_cosim.tcl                            the same without csim
+    vectors/, vectors_cosim/                 all 52 cases / the 4 dense cosim cases
+    bev_raster_prj/sol_k26/                  synthesis reports (syn/report), cosim report (sim/report), .xo (impl)
+    hls_run_1_depth160000.log.gz             run 1 (cosim 0/4, depth too small)
+    hls_run_2_tb_segv.log.gz                 run 2 (cosim testbench segfault)
+    hls_run.log.gz                           run 3, final (PASS); large because of benign xsim DSP warnings
+    bev_raster.cpp.orig, tb_bev_raster.cpp.orig, HANDOFF.txt.bak   copies from before today's edits
+  reports/hls/raster_hls_2022.1_2026-11-20.md   new report
+  HANDOFF.txt                                updated (day 5 lines)
+  HANDOFF_2026-11-20.txt                     this file
+  Tests: pytest tests -> 263 passed.
+
+======================================================================
+5. HOW TO REPRODUCE
+======================================================================
+  source /tools/Xilinx/Vitis_HLS/2022.1/settings64.sh
+  cd build/hls_2022.1
+  (copy the current hls/bev_raster.cpp, bev_raster.h and tb_bev_raster.cpp in first if hls/ changed)
+  vitis_hls -f run_all.tcl > hls_run.log 2>&1        # about 13 minutes, mostly cosim
+  Reports: bev_raster_prj/sol_k26/syn/report/bev_raster_csynth.rpt
+           bev_raster_prj/sol_k26/sim/report/bev_raster_cosim.rpt
+  Note: hls/run_hls.tcl still cosims all 52 cases (much slower); prefer run_all.tcl.
+
+======================================================================
+6. OPEN ITEMS
+======================================================================
+  Praneel, next session (the kernel)
+  [ ] Burst the output writes: assemble each output row locally and write 64- or 128-bit beats.
+  [ ] Widen the point reads: a 128-bit point port (one xyzi point per beat; both models use stride 4)
+      or a burst-read stage feeding a stream. A wide port changes the kernel signature, so update its
+      ctypes callers of libbev_raster.so (golden/transfuser_input.py, bench/bench_raster_cpu.py,
+      board/*.py, tests/) and the testbench to match. Target: accumulate loop at II 1.
+  [ ] Re-run csim (52/52), cosim on the dense cases, and record the new latency (target about 0.9-1.4 ms).
+  [ ] Vivado place-and-route of the kernel (export_design -flow impl) for real timing and resources.
+  [ ] Then: Vivado block design with the DPU + the raster kernel (new bitstream), a host driver, and an
+      on-board measurement against the A53 raster (3.0 ms).
+  [ ] Sync hls/ to the board (rsync line in HANDOFF.txt, no --delete).
+  Still open from 2026-11-19
+  [ ] Send NOTE_FOR_DISHA_2026-11-19.txt to Disha, if not done yet.
+  [ ] sudo xmutil bootfw_status; 12 V power meter; agree the full-system latency / power boundary.
+  Disha (unchanged)
+  [ ] Closed-loop A/B with the candidate stem; update her InterFuser numbers (65.92 -> 48.6 ms);
+      InterFuser closed-loop trial with the trained builds.
+  Team decision (unchanged)
+  [ ] Where the transformers run; whether the SSH split is worth it for TransFuser.
+
+======================================================================
+7. CAVEATS
+======================================================================
+  - Timing is the HLS estimate only; the effective budget after 0.9 ns clock uncertainty is tighter, so
+    300 MHz is not confirmed until place-and-route.
+  - Cosim covered the 4 dense cases only; the other 48 cases ran in C simulation (Vitis HLS compiler) only.
+  - Latency was measured in the cosim AXI memory model, not on the board.

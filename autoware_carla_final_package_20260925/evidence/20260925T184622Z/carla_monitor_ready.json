@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-09-25T18:48:43.311069+00:00",
+  "ready": true,
+  "monitor_complete": false,
+  "collision_event_count": 0,
+  "callback_errors": [],
+  "errors": [],
+  "vehicle_samples": 0,
+  "peak_speed_mps": 0.0,
+  "max_observed_frame_gap": 0,
+  "scope": "CARLA ego observations and collision sensor events only. Compare coverage with the rosbag autonomous interval; arrival, MRM, and video are assessed separately.",
+  "ego_id": 197,
+  "ego_type": "vehicle.toyota.prius",
+  "client_version": "0.9.15",
+  "server_version": "0.9.15",
+  "map": "Carla/Maps/Town01",
+  "sensor_id": 207,
+  "coverage_start": {
+    "received_utc": "2026-09-25T18:48:43.542639+00:00",
+    "frame": 29912,
+    "simulation_seconds": 1102.4932995446725,
+    "x": 229.78167724609375,
+    "y": 2.017969846725464,
+    "z": 0.03687934949994087,
+    "roll": -0.008422850631177425,
+    "pitch": 0.0033877736423164606,
+    "yaw": 0.000531274767126888,
+    "speed_mps": 0.0
+  },
+  "ready_utc": "2026-09-25T18:48:43.542696+00:00"
+}

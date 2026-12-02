@@ -1,0 +1,52 @@
+transfuser_2022.bevcfg transfuser_2022_00_random 30000 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_00_random 30000 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_00_random 30000 2 256 256 exp.i8fp5
+transfuser_2022_i8fp4.bevcfg transfuser_2022_00_random 30000 2 256 256 exp.i8fp4
+transfuser_2022_i8fp7.bevcfg transfuser_2022_00_random 30000 2 256 256 exp.i8fp7
+transfuser_2022.bevcfg transfuser_2022_01_random 30000 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_01_random 30000 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_01_random 30000 2 256 256 exp.i8fp5
+transfuser_2022.bevcfg transfuser_2022_02_random 30000 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_02_random 30000 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_02_random 30000 2 256 256 exp.i8fp5
+transfuser_2022.bevcfg transfuser_2022_03_dense 69600 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_03_dense 69600 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_03_dense 69600 2 256 256 exp.i8fp5
+transfuser_2022.bevcfg transfuser_2022_04_dense 69600 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_04_dense 69600 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_04_dense 69600 2 256 256 exp.i8fp5
+transfuser_2022.bevcfg transfuser_2022_05_adversarial 3088 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_05_adversarial 3088 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_05_adversarial 3088 2 256 256 exp.i8fp5
+transfuser_2022.bevcfg transfuser_2022_06_empty 0 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_06_empty 0 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_06_empty 0 2 256 256 exp.i8fp5
+transfuser_2022.bevcfg transfuser_2022_07_nonfinite 504 2 256 256
+transfuser_2022_i8fp6.bevcfg transfuser_2022_07_nonfinite 504 2 256 256 exp.i8fp6
+transfuser_2022_i8fp5.bevcfg transfuser_2022_07_nonfinite 504 2 256 256 exp.i8fp5
+interfuser.bevcfg interfuser_00_random 30000 3 224 224
+interfuser_i8fp6.bevcfg interfuser_00_random 30000 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_00_random 30000 3 224 224 exp.i8fp5
+interfuser_i8fp4.bevcfg interfuser_00_random 30000 3 224 224 exp.i8fp4
+interfuser_i8fp7.bevcfg interfuser_00_random 30000 3 224 224 exp.i8fp7
+interfuser.bevcfg interfuser_01_random 30000 3 224 224
+interfuser_i8fp6.bevcfg interfuser_01_random 30000 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_01_random 30000 3 224 224 exp.i8fp5
+interfuser.bevcfg interfuser_02_random 30000 3 224 224
+interfuser_i8fp6.bevcfg interfuser_02_random 30000 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_02_random 30000 3 224 224 exp.i8fp5
+interfuser.bevcfg interfuser_03_dense 69600 3 224 224
+interfuser_i8fp6.bevcfg interfuser_03_dense 69600 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_03_dense 69600 3 224 224 exp.i8fp5
+interfuser.bevcfg interfuser_04_dense 69600 3 224 224
+interfuser_i8fp6.bevcfg interfuser_04_dense 69600 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_04_dense 69600 3 224 224 exp.i8fp5
+interfuser.bevcfg interfuser_05_adversarial 2704 3 224 224
+interfuser_i8fp6.bevcfg interfuser_05_adversarial 2704 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_05_adversarial 2704 3 224 224 exp.i8fp5
+interfuser.bevcfg interfuser_06_empty 0 3 224 224
+interfuser_i8fp6.bevcfg interfuser_06_empty 0 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_06_empty 0 3 224 224 exp.i8fp5
+interfuser.bevcfg interfuser_07_nonfinite 504 3 224 224
+interfuser_i8fp6.bevcfg interfuser_07_nonfinite 504 3 224 224 exp.i8fp6
+interfuser_i8fp5.bevcfg interfuser_07_nonfinite 504 3 224 224 exp.i8fp5

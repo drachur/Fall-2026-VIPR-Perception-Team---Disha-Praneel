@@ -1,0 +1,75 @@
+{
+ "camera": "cam02",
+ "by": "Baodian",
+ "method": "joint-fit wheels (Oct 19) + re-picked ground points on Oct 19 video",
+ "K_grid": [
+  [
+   1155.6987691770614,
+   0,
+   945.4588076386467
+  ],
+  [
+   0,
+   1155.6987691770614,
+   525.8253880820674
+  ],
+  [
+   0,
+   0,
+   1
+  ]
+ ],
+ "K_native": [
+  [
+   2311.397538354123,
+   0.0,
+   1890.9176152772934
+  ],
+  [
+   0.0,
+   2311.397538354123,
+   1051.6507761641349
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "dist_k1_k2_p1_p2_k3": [
+  -0.3371554054419211,
+  0.08170404379929426,
+  0,
+  0,
+  0
+ ],
+ "rvec_world_to_cam": [
+  0.4111885166793627,
+  -2.4102216064359347,
+  1.6026459238994089
+ ],
+ "tvec_world_to_cam": [
+  -0.5116784098787202,
+  -2.1996274386320542,
+  20.621257382841
+ ],
+ "camera_position_ENU_m": [
+  -7.543844085284023,
+  18.420590069523197,
+  5.840266228589422
+ ],
+ "world_frame": "ENU meters from lat 33.94754, lon -83.37636; up=0 at road level at origin (GPS altitude minus assumed 1.8 m antenna height, minus 179.31 m)",
+ "clock_offset_s": 0.5535192086512742,
+ "antenna_offset_fwd_left_m": [
+  0.17158119210124032,
+  -0.4535978714225587
+ ],
+ "errors_m": {
+  "wheels_heldout_median": 0.20477667548419315,
+  "ground_loo_median": 1.2356155286609138,
+  "wheels_fit_median": 0.12772802347004913,
+  "ground_fit_median": 1.1603006579580377
+ },
+ "n_wheel_clicks": 57,
+ "n_ground_points": 7
+}

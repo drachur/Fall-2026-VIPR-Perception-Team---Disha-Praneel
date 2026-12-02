@@ -1,0 +1,75 @@
+NOTE FOR DISHA - 2026-11-19 - from Praneel's accelerator side (KR260 project)
+Project: ~/Documents/kr260-lidar-accel/kr260-lidar-accel/   Board copy: ~/kr260-lidar-accel on the KR260
+Nothing in your workspace (/home/ugrad/Documents/Codex/...) was modified; it was only read.
+Your deployed stem and board/seed1_stem_worker.py on the board are untouched.
+
+======================================================================
+1. CORRECTION: InterFuser numbers you quote (65.92 ms perception)
+======================================================================
+My Nov 12 InterFuser measurements fed the left/right cameras at 224x224. interfuser_agent.py uses
+128x128 for left/right (create_carla_rgb_transform(128)); only the front view is 224x224.
+Corrected (random weights, same scripts):
+  perception frame, overlapped     65.92 ms  ->  48.6 ms     (sequential 69.6 -> 52.3 ms)
+  camera DPU per frame             57.7 ms   ->  40.7 ms
+  transformer + heads fp32 / int8  947 / 729 -> 827 / 638 ms (151 encoder tokens, not 217)
+  pipelined, fully on the board    1.04 fps  ->  1.19 fps
+TransFuser numbers are unaffected. Details: reports/board/system_latency_2026-11-12.md (correction box).
+
+======================================================================
+2. TransFuser trained stem: the "12-89 % / cosine 0.595" figure, and a better stem for an A/B run
+======================================================================
+- That figure came from near-empty back-half LiDAR ticks. CARLA LiDAR spins at 10 Hz, the sim ticks at
+  20 Hz; upstream TransFuser runs the network every other tick (action_repeat = 2), so those ticks never
+  reach the model. All 1,834 inputs saved by your diagnostic agent at inference ticks are dense.
+- Real error of your deployed stem on 200 held-out board-run inference inputs: 12.1 % median relative L2,
+  24.1 % max, cosine >= 0.975. (Half of it is the int8 output grid itself.)
+- Candidate stem with re-tuned fix points (same contract: input fp 6, output fp 2, same shapes):
+    build/stem_study/searched_in6/compiled/tf_s1.xmodel
+    sha256 9aed58dbf42b1dd46ba058408587fc1a0e6882a719831df0444ec7d65d7a7fca
+    held-out error 10.65 % median, 23.3 % max; bit-exact on the KR260; 5.62 ms.
+    On the board it is at ~/kr260-lidar-accel/build/stem_study/searched_in6/compiled/tf_s1.xmodel.
+- For an A/B: in your worker change the model path and the pinned digest to the above; nothing else
+  changes. Compare shadow waypoint deltas (mean, p95, max, frames > 10 cm), especially 285-295 s.
+
+======================================================================
+3. Your 53 cm waypoint outlier (step_005718)
+======================================================================
+The stem's feature error at that frame is ordinary (11.75 %, rank 487 of 917). Across all 917 frames the
+stem error does not predict the waypoint delta (Spearman -0.29). The largest deltas sit in one dense-
+traffic window (285-295 s) and go with a differing detection count (P(delta > 10 cm) 13 % vs 2.1 %).
+So the stem's quantization error is the only input difference, but the policy is much more sensitive in
+that scene. The candidate stem lowers the feature error on those frames by ~15 %; only your replay can
+tell whether the waypoint deltas shrink. Data: build/stem_study/stem_error_vs_waypoints_board_run.json.
+
+======================================================================
+4. Cost of the split (host <-> board) as your agent runs it
+======================================================================
+Through your worker over one persistent SSH session (200 real inputs): 13.09 ms p50 per frame, of
+which 6.73 ms is SSH transport alone (196 KB in, 295 KB out) and ~5.8 ms the DPU stem. The same stem
+in FP32 on the RTX 4090 takes well under 1 ms, so in this split the board adds latency. Plain TCP
+instead of SSH, or sending XYZI and rastering on the board, would cut the transport.
+tools/time_split_roundtrip.py, results/split_roundtrip.json.
+
+======================================================================
+5. Trained InterFuser on the DPU (for your InterFuser closed-loop trial)
+======================================================================
+Built from interfuser.pth.tar (sha256 39548dcf...) with inputs constructed as interfuser_agent.py does:
+- LiDAR branch: 7.6 % median error vs FP32 on held-out recorded frames; end to end on the board from raw
+  XYZI (raster int8 -> DPU -> global token): raster exact, DPU bit-exact, token within ~4 % of FP32,
+  10.3 ms per frame. Model: build/interfuser_trained/if_lidar/compiled/if_lidar.xmodel (input fp 5).
+- Camera branch (ResNet50-D): 26-28 % median error with plain single-scene calibration. Calibrating on
+  frames from your full-route reference video plus Vitis AI fast finetuning brings it to 17.4 % (128x128
+  views) / 17.6 % (224x224 front), scored on your board-run video; bit-exact on the board, 8.0 / 16.6 ms.
+  Models: build/interfuser_trained_video_ft/if_rgb224/compiled/if_rgb224.xmodel (sha256 92b49ba6...)
+          build/interfuser_trained_video_ft/if_rgb128/compiled/if_rgb128.xmodel (sha256 9f4c4180...)
+  LiDAR:  build/interfuser_trained/if_lidar/compiled/if_lidar.xmodel (sha256 8c2a0e9c..., input fp 5)
+  Report: reports/board/interfuser_trained_2026-11-19.md.
+  Caveat: your captures use TransFuser's camera rig (960x480, fov 120); I approximate InterFuser's rig
+  (800x600 / 400x300, fov 100) by a center crop + resize. Real InterFuser-rig frames would be better.
+
+======================================================================
+6. Board etiquette
+======================================================================
+- After every board reboot: ssh -t kr260 'sudo bash ~/kr260-lidar-accel/board/load_dpu_overlay.sh'
+  (sudo password; without it VART reprograms the PL and the board hard-locks).
+- I removed rsync --delete from our copy command, so your worker files on the board are safe.

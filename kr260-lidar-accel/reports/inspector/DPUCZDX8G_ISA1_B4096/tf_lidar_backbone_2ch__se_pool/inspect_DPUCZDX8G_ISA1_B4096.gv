@@ -1,0 +1,1453 @@
+digraph TFLidarBackbone {
+	input_0 [label="type:nndct_input
+name:TFLidarBackbone::input_0
+assigned device:user
+out shape:[[1, 256, 256, 2]]" color=black]
+	"TFLidarBackbone/ConvNormAct[stem]/Conv2d[conv]/ret.3" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/ConvNormAct[stem]/Conv2d[conv]/ret.3
+assigned device:dpu
+out shape:[[1, 128, 128, 32]]" color=blue]
+	"TFLidarBackbone/ConvNormAct[stem]/BatchNormAct2d[bn]/ReLU[act]/25630" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/ConvNormAct[stem]/BatchNormAct2d[bn]/ReLU[act]/25630
+assigned device:dpu
+out shape:[[1, 128, 128, 32]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.7" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.7
+assigned device:dpu
+out shape:[[1, 128, 128, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25659" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25659
+assigned device:dpu
+out shape:[[1, 128, 128, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.11" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.11
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25688" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25688
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/25737" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/25737
+assigned device:dpu
+out shape:[[1, 1, 1, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.15" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.15
+assigned device:dpu
+out shape:[[1, 1, 1, 8]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ReLU[act]/25760" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ReLU[act]/25760
+assigned device:dpu
+out shape:[[1, 1, 1, 8]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.17" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.17
+assigned device:dpu
+out shape:[[1, 1, 1, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.19" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.19
+assigned device:cpu
+out shape:[[1, 1, 1, 72]]" color=red]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.21" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.21
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.23" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.23
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.27" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.27
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ret.31" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ret.31
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ReLU[act3]/ret.33" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ReLU[act3]/ret.33
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.35" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.35
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25877" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25877
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.39" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.39
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25906" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25906
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/25955" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/25955
+assigned device:dpu
+out shape:[[1, 1, 1, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.43" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.43
+assigned device:dpu
+out shape:[[1, 1, 1, 18]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ReLU[act]/25978" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ReLU[act]/25978
+assigned device:dpu
+out shape:[[1, 1, 1, 18]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.45" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.45
+assigned device:dpu
+out shape:[[1, 1, 1, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.47" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.47
+assigned device:cpu
+out shape:[[1, 1, 1, 72]]" color=red]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.49" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.49
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.51" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.51
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ret.55" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ret.55
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ReLU[act3]/ret.57" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ReLU[act3]/ret.57
+assigned device:dpu
+out shape:[[1, 64, 64, 72]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.59" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.59
+assigned device:dpu
+out shape:[[1, 64, 64, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26067" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26067
+assigned device:dpu
+out shape:[[1, 64, 64, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.63" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.63
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26096" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26096
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/26145" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/26145
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.67" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.67
+assigned device:dpu
+out shape:[[1, 1, 1, 18]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ReLU[act]/26168" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ReLU[act]/26168
+assigned device:dpu
+out shape:[[1, 1, 1, 18]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.69" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.69
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.71" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.71
+assigned device:cpu
+out shape:[[1, 1, 1, 216]]" color=red]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.73" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.73
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.75" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.75
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.79" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.79
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ret.83" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ret.83
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ReLU[act3]/ret.85" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ReLU[act3]/ret.85
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.87" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.87
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26285" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26285
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.91" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.91
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26314" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26314
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/26363" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/26363
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.95" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.95
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ReLU[act]/26386" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ReLU[act]/26386
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.97" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.97
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.99" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.99
+assigned device:cpu
+out shape:[[1, 1, 1, 216]]" color=red]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.101" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.101
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.103" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.103
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ret.107" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ret.107
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ReLU[act3]/ret.109" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ReLU[act3]/ret.109
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.111" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.111
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26475" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26475
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.115" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.115
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26504" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26504
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/26553" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/26553
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.119" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.119
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ReLU[act]/26576" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ReLU[act]/26576
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.121" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.121
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.123" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.123
+assigned device:cpu
+out shape:[[1, 1, 1, 216]]" color=red]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.125" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.125
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.127" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.127
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ret.131" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ret.131
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ReLU[act3]/ret.133" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ReLU[act3]/ret.133
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.135" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.135
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26665" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26665
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.139" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.139
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26694" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26694
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/26743" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/26743
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.143" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.143
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ReLU[act]/26766" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ReLU[act]/26766
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.145" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.145
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.147" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.147
+assigned device:cpu
+out shape:[[1, 1, 1, 216]]" color=red]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.149" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.149
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.151" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.151
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ret.155" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ret.155
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ReLU[act3]/ret.157" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ReLU[act3]/ret.157
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.159" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.159
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26855" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26855
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.163" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.163
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26884" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26884
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/26933" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/26933
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.167" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.167
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ReLU[act]/26956" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ReLU[act]/26956
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.169" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.169
+assigned device:dpu
+out shape:[[1, 1, 1, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.171" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.171
+assigned device:cpu
+out shape:[[1, 1, 1, 216]]" color=red]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.173" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.173
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.175" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.175
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ret.179" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ret.179
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ReLU[act3]/ret.181" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ReLU[act3]/ret.181
+assigned device:dpu
+out shape:[[1, 32, 32, 216]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.183" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.183
+assigned device:dpu
+out shape:[[1, 32, 32, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27045" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27045
+assigned device:dpu
+out shape:[[1, 32, 32, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.187" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.187
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27074" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27074
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/27123" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/27123
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.191" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.191
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ReLU[act]/27146" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ReLU[act]/27146
+assigned device:dpu
+out shape:[[1, 1, 1, 54]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.193" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.193
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.195" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.195
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.197" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.197
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.199" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.199
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.203" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.203
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ret.207" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ret.207
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ReLU[act3]/ret.209" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ReLU[act3]/ret.209
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.211" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.211
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27263" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27263
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.215" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.215
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27292" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27292
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/27341" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/27341
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.219" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.219
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ReLU[act]/27364" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ReLU[act]/27364
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.221" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.221
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.223" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.223
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.225" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.225
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.227" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.227
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ret.231" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ret.231
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ReLU[act3]/ret.233" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ReLU[act3]/ret.233
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.235" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.235
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27453" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27453
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.239" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.239
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27482" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27482
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/27531" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/27531
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.243" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.243
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ReLU[act]/27554" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ReLU[act]/27554
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.245" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.245
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.247" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.247
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.249" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.249
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.251" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.251
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ret.255" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ret.255
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ReLU[act3]/ret.257" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ReLU[act3]/ret.257
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.259" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.259
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27643" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27643
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.263" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.263
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27672" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27672
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/27721" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/27721
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.267" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.267
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ReLU[act]/27744" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ReLU[act]/27744
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.269" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.269
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.271" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.271
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.273" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.273
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.275" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.275
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ret.279" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ret.279
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ReLU[act3]/ret.281" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ReLU[act3]/ret.281
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.283" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.283
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27833" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27833
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.287" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.287
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27862" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27862
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/27911" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/27911
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.291" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.291
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ReLU[act]/27934" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ReLU[act]/27934
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.293" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.293
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.295" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.295
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.297" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.297
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.299" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.299
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ret.303" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ret.303
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ReLU[act3]/ret.305" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ReLU[act3]/ret.305
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/Conv2d[conv]/ret.307" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/Conv2d[conv]/ret.307
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28023" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28023
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/Conv2d[conv]/ret.311" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/Conv2d[conv]/ret.311
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28052" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28052
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/28101" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/28101
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc1]/ret.315" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc1]/ret.315
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ReLU[act]/28124" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ReLU[act]/28124
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc2]/ret.317" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc2]/ret.317
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.319" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.319
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.321" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.321
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv3]/Conv2d[conv]/ret.323" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv3]/Conv2d[conv]/ret.323
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ret.327" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ret.327
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ReLU[act3]/ret.329" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ReLU[act3]/ret.329
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/Conv2d[conv]/ret.331" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/Conv2d[conv]/ret.331
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28213" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28213
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/Conv2d[conv]/ret.335" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/Conv2d[conv]/ret.335
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28242" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28242
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/28291" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/28291
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc1]/ret.339" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc1]/ret.339
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ReLU[act]/28314" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ReLU[act]/28314
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc2]/ret.341" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc2]/ret.341
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.343" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.343
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.345" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.345
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv3]/Conv2d[conv]/ret.347" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv3]/Conv2d[conv]/ret.347
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ret.351" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ret.351
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ReLU[act3]/ret.353" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ReLU[act3]/ret.353
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/Conv2d[conv]/ret.355" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/Conv2d[conv]/ret.355
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28403" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28403
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/Conv2d[conv]/ret.359" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/Conv2d[conv]/ret.359
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28432" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28432
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/28481" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/28481
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc1]/ret.363" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc1]/ret.363
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ReLU[act]/28504" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ReLU[act]/28504
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc2]/ret.365" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc2]/ret.365
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.367" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.367
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.369" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.369
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv3]/Conv2d[conv]/ret.371" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv3]/Conv2d[conv]/ret.371
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ret.375" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ret.375
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ReLU[act3]/ret.377" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ReLU[act3]/ret.377
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/Conv2d[conv]/ret.379" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/Conv2d[conv]/ret.379
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28593" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28593
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/Conv2d[conv]/ret.383" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/Conv2d[conv]/ret.383
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28622" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28622
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/28671" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/28671
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc1]/ret.387" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc1]/ret.387
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ReLU[act]/28694" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ReLU[act]/28694
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc2]/ret.389" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc2]/ret.389
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.391" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.391
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.393" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.393
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv3]/Conv2d[conv]/ret.395" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv3]/Conv2d[conv]/ret.395
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ret.399" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ret.399
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ReLU[act3]/ret.401" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ReLU[act3]/ret.401
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/Conv2d[conv]/ret.403" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/Conv2d[conv]/ret.403
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28783" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28783
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/Conv2d[conv]/ret.407" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/Conv2d[conv]/ret.407
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28812" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28812
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/28861" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/28861
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc1]/ret.411" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc1]/ret.411
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ReLU[act]/28884" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ReLU[act]/28884
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc2]/ret.413" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc2]/ret.413
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.415" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.415
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.417" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.417
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv3]/Conv2d[conv]/ret.419" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv3]/Conv2d[conv]/ret.419
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ret.423" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ret.423
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ReLU[act3]/ret.425" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ReLU[act3]/ret.425
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/Conv2d[conv]/ret.427" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/Conv2d[conv]/ret.427
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28973" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28973
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/Conv2d[conv]/ret.431" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/Conv2d[conv]/ret.431
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29002" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29002
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/29051" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/29051
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc1]/ret.435" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc1]/ret.435
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ReLU[act]/29074" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ReLU[act]/29074
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc2]/ret.437" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc2]/ret.437
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.439" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.439
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.441" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.441
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv3]/Conv2d[conv]/ret.443" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv3]/Conv2d[conv]/ret.443
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ret.447" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ret.447
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ReLU[act3]/ret.449" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ReLU[act3]/ret.449
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/Conv2d[conv]/ret.451" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/Conv2d[conv]/ret.451
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29163" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29163
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/Conv2d[conv]/ret.455" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/Conv2d[conv]/ret.455
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29192" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29192
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/29241" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/29241
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc1]/ret.459" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc1]/ret.459
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ReLU[act]/29264" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ReLU[act]/29264
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc2]/ret.461" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc2]/ret.461
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.463" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.463
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.465" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.465
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv3]/Conv2d[conv]/ret.467" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv3]/Conv2d[conv]/ret.467
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ret.471" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ret.471
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ReLU[act3]/ret.473" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ReLU[act3]/ret.473
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/Conv2d[conv]/ret.475" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/Conv2d[conv]/ret.475
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29353" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29353
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/Conv2d[conv]/ret.479" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/Conv2d[conv]/ret.479
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29382" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29382
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/29431" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/29431
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc1]/ret.483" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc1]/ret.483
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ReLU[act]/29454" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ReLU[act]/29454
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc2]/ret.485" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc2]/ret.485
+assigned device:dpu
+out shape:[[1, 1, 1, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.487" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.487
+assigned device:cpu
+out shape:[[1, 1, 1, 576]]" color=red]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.489" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.489
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv3]/Conv2d[conv]/ret.491" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv3]/Conv2d[conv]/ret.491
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ret.495" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ret.495
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ReLU[act3]/ret.497" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ReLU[act3]/ret.497
+assigned device:dpu
+out shape:[[1, 16, 16, 576]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.499" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.499
+assigned device:dpu
+out shape:[[1, 16, 16, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29543" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29543
+assigned device:dpu
+out shape:[[1, 16, 16, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.503" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.503
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29572" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29572
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/29621" [label="type:nndct_avgpool
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/29621
+assigned device:dpu
+out shape:[[1, 1, 1, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.507" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.507
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ReLU[act]/29644" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ReLU[act]/29644
+assigned device:dpu
+out shape:[[1, 1, 1, 144]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.509" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.509
+assigned device:dpu
+out shape:[[1, 1, 1, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.511" [label="type:nndct_sigmoid
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.511
+assigned device:cpu
+out shape:[[1, 1, 1, 1512]]" color=red]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.513" [label="type:nndct_elemwise_mul
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.513
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.515" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.515
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.519" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.519
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ret.523" [label="type:nndct_elemwise_add
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ret.523
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ReLU[act3]/ret.525" [label="type:nndct_relu
+name:TFLidarBackbone::TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ReLU[act3]/ret.525
+assigned device:dpu
+out shape:[[1, 8, 8, 1512]]" color=blue]
+	"TFLidarBackbone/Conv2d[change_channel]/ret" [label="type:nndct_conv2d
+name:TFLidarBackbone::TFLidarBackbone/Conv2d[change_channel]/ret
+assigned device:dpu
+out shape:[[1, 8, 8, 512]]" color=blue]
+	return_0 [label="type:nndct_return
+name:TFLidarBackbone::return_0
+assigned device:user
+out shape:[]" color=black]
+	input_0 -> "TFLidarBackbone/ConvNormAct[stem]/Conv2d[conv]/ret.3"
+	"TFLidarBackbone/ConvNormAct[stem]/Conv2d[conv]/ret.3" -> "TFLidarBackbone/ConvNormAct[stem]/BatchNormAct2d[bn]/ReLU[act]/25630"
+	"TFLidarBackbone/ConvNormAct[stem]/BatchNormAct2d[bn]/ReLU[act]/25630" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.7"
+	"TFLidarBackbone/ConvNormAct[stem]/BatchNormAct2d[bn]/ReLU[act]/25630" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.27"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.7" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25659"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25659" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.11"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.11" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25688"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25688" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/25737"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25688" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.21"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/25737" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.15"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.15" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ReLU[act]/25760"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ReLU[act]/25760" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.17"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.17" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.19"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.19" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.21"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/SEModule[se]/ret.21" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.23"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.23" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ret.31"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.27" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ret.31"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ret.31" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ReLU[act3]/ret.33"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ReLU[act3]/ret.33" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.35"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b1]/ReLU[act3]/ret.33" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ret.55"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.35" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25877"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/25877" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.39"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.39" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25906"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25906" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/25955"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/25906" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.49"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/25955" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.43"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.43" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ReLU[act]/25978"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ReLU[act]/25978" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.45"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.45" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.47"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.47" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.49"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/SEModule[se]/ret.49" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.51"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.51" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ret.55"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ret.55" -> "TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ReLU[act3]/ret.57"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ReLU[act3]/ret.57" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.59"
+	"TFLidarBackbone/RegStage[s1]/Bottleneck[b2]/ReLU[act3]/ret.57" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.79"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.59" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26067"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26067" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.63"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.63" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26096"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26096" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/26145"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26096" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.73"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/26145" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.67"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.67" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ReLU[act]/26168"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ReLU[act]/26168" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.69"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.69" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.71"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.71" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.73"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/SEModule[se]/ret.73" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.75"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.75" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ret.83"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.79" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ret.83"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ret.83" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ReLU[act3]/ret.85"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ReLU[act3]/ret.85" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.87"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b1]/ReLU[act3]/ret.85" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ret.107"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.87" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26285"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26285" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.91"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.91" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26314"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26314" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/26363"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26314" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.101"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/26363" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.95"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.95" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ReLU[act]/26386"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ReLU[act]/26386" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.97"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.97" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.99"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.99" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.101"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/SEModule[se]/ret.101" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.103"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.103" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ret.107"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ret.107" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ReLU[act3]/ret.109"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ReLU[act3]/ret.109" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.111"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b2]/ReLU[act3]/ret.109" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ret.131"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.111" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26475"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26475" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.115"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.115" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26504"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26504" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/26553"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26504" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.125"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/26553" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.119"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.119" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ReLU[act]/26576"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ReLU[act]/26576" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.121"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.121" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.123"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.123" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.125"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/SEModule[se]/ret.125" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.127"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.127" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ret.131"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ret.131" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ReLU[act3]/ret.133"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ReLU[act3]/ret.133" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.135"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b3]/ReLU[act3]/ret.133" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ret.155"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.135" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26665"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26665" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.139"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.139" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26694"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26694" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/26743"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26694" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.149"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/26743" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.143"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.143" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ReLU[act]/26766"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ReLU[act]/26766" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.145"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.145" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.147"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.147" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.149"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/SEModule[se]/ret.149" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.151"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.151" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ret.155"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ret.155" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ReLU[act3]/ret.157"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ReLU[act3]/ret.157" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.159"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b4]/ReLU[act3]/ret.157" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ret.179"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.159" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26855"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/26855" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.163"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.163" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26884"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26884" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/26933"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/26884" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.173"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/26933" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.167"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.167" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ReLU[act]/26956"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ReLU[act]/26956" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.169"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.169" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.171"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.171" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.173"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/SEModule[se]/ret.173" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.175"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.175" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ret.179"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ret.179" -> "TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ReLU[act3]/ret.181"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ReLU[act3]/ret.181" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.183"
+	"TFLidarBackbone/RegStage[s2]/Bottleneck[b5]/ReLU[act3]/ret.181" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.203"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.183" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27045"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27045" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.187"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.187" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27074"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27074" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/27123"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27074" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.197"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/27123" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.191"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.191" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ReLU[act]/27146"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ReLU[act]/27146" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.193"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.193" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.195"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.195" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.197"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/SEModule[se]/ret.197" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.199"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.199" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ret.207"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.203" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ret.207"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ret.207" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ReLU[act3]/ret.209"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ReLU[act3]/ret.209" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.211"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b1]/ReLU[act3]/ret.209" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ret.231"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/Conv2d[conv]/ret.211" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27263"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27263" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.215"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/Conv2d[conv]/ret.215" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27292"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27292" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/27341"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27292" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.225"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/27341" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.219"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc1]/ret.219" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ReLU[act]/27364"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ReLU[act]/27364" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.221"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/Conv2d[fc2]/ret.221" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.223"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.223" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.225"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/SEModule[se]/ret.225" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.227"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ConvNormAct[conv3]/Conv2d[conv]/ret.227" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ret.231"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ret.231" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ReLU[act3]/ret.233"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ReLU[act3]/ret.233" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.235"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b2]/ReLU[act3]/ret.233" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ret.255"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/Conv2d[conv]/ret.235" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27453"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27453" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.239"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/Conv2d[conv]/ret.239" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27482"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27482" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/27531"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27482" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.249"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/27531" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.243"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc1]/ret.243" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ReLU[act]/27554"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ReLU[act]/27554" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.245"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/Conv2d[fc2]/ret.245" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.247"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.247" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.249"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/SEModule[se]/ret.249" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.251"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ConvNormAct[conv3]/Conv2d[conv]/ret.251" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ret.255"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ret.255" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ReLU[act3]/ret.257"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ReLU[act3]/ret.257" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.259"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b3]/ReLU[act3]/ret.257" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ret.279"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/Conv2d[conv]/ret.259" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27643"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27643" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.263"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/Conv2d[conv]/ret.263" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27672"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27672" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/27721"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27672" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.273"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/27721" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.267"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc1]/ret.267" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ReLU[act]/27744"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ReLU[act]/27744" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.269"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/Conv2d[fc2]/ret.269" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.271"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.271" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.273"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/SEModule[se]/ret.273" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.275"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ConvNormAct[conv3]/Conv2d[conv]/ret.275" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ret.279"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ret.279" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ReLU[act3]/ret.281"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ReLU[act3]/ret.281" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.283"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b4]/ReLU[act3]/ret.281" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ret.303"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/Conv2d[conv]/ret.283" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27833"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/27833" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.287"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/Conv2d[conv]/ret.287" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27862"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27862" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/27911"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/27862" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.297"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/27911" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.291"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc1]/ret.291" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ReLU[act]/27934"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ReLU[act]/27934" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.293"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/Conv2d[fc2]/ret.293" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.295"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.295" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.297"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/SEModule[se]/ret.297" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.299"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ConvNormAct[conv3]/Conv2d[conv]/ret.299" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ret.303"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ret.303" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ReLU[act3]/ret.305"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ReLU[act3]/ret.305" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/Conv2d[conv]/ret.307"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b5]/ReLU[act3]/ret.305" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ret.327"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/Conv2d[conv]/ret.307" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28023"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28023" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/Conv2d[conv]/ret.311"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/Conv2d[conv]/ret.311" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28052"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28052" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/28101"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28052" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.321"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/28101" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc1]/ret.315"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc1]/ret.315" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ReLU[act]/28124"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ReLU[act]/28124" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc2]/ret.317"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/Conv2d[fc2]/ret.317" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.319"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.319" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.321"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/SEModule[se]/ret.321" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv3]/Conv2d[conv]/ret.323"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ConvNormAct[conv3]/Conv2d[conv]/ret.323" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ret.327"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ret.327" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ReLU[act3]/ret.329"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ReLU[act3]/ret.329" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/Conv2d[conv]/ret.331"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b6]/ReLU[act3]/ret.329" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ret.351"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/Conv2d[conv]/ret.331" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28213"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28213" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/Conv2d[conv]/ret.335"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/Conv2d[conv]/ret.335" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28242"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28242" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/28291"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28242" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.345"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/28291" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc1]/ret.339"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc1]/ret.339" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ReLU[act]/28314"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ReLU[act]/28314" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc2]/ret.341"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/Conv2d[fc2]/ret.341" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.343"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.343" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.345"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/SEModule[se]/ret.345" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv3]/Conv2d[conv]/ret.347"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ConvNormAct[conv3]/Conv2d[conv]/ret.347" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ret.351"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ret.351" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ReLU[act3]/ret.353"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ReLU[act3]/ret.353" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/Conv2d[conv]/ret.355"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b7]/ReLU[act3]/ret.353" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ret.375"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/Conv2d[conv]/ret.355" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28403"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28403" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/Conv2d[conv]/ret.359"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/Conv2d[conv]/ret.359" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28432"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28432" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/28481"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28432" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.369"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/28481" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc1]/ret.363"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc1]/ret.363" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ReLU[act]/28504"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ReLU[act]/28504" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc2]/ret.365"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/Conv2d[fc2]/ret.365" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.367"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.367" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.369"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/SEModule[se]/ret.369" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv3]/Conv2d[conv]/ret.371"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ConvNormAct[conv3]/Conv2d[conv]/ret.371" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ret.375"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ret.375" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ReLU[act3]/ret.377"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ReLU[act3]/ret.377" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/Conv2d[conv]/ret.379"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b8]/ReLU[act3]/ret.377" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ret.399"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/Conv2d[conv]/ret.379" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28593"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28593" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/Conv2d[conv]/ret.383"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/Conv2d[conv]/ret.383" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28622"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28622" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/28671"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28622" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.393"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/28671" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc1]/ret.387"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc1]/ret.387" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ReLU[act]/28694"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ReLU[act]/28694" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc2]/ret.389"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/Conv2d[fc2]/ret.389" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.391"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.391" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.393"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/SEModule[se]/ret.393" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv3]/Conv2d[conv]/ret.395"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ConvNormAct[conv3]/Conv2d[conv]/ret.395" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ret.399"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ret.399" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ReLU[act3]/ret.401"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ReLU[act3]/ret.401" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/Conv2d[conv]/ret.403"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b9]/ReLU[act3]/ret.401" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ret.423"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/Conv2d[conv]/ret.403" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28783"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28783" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/Conv2d[conv]/ret.407"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/Conv2d[conv]/ret.407" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28812"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28812" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/28861"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/28812" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.417"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/28861" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc1]/ret.411"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc1]/ret.411" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ReLU[act]/28884"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ReLU[act]/28884" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc2]/ret.413"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/Conv2d[fc2]/ret.413" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.415"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.415" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.417"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/SEModule[se]/ret.417" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv3]/Conv2d[conv]/ret.419"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ConvNormAct[conv3]/Conv2d[conv]/ret.419" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ret.423"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ret.423" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ReLU[act3]/ret.425"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ReLU[act3]/ret.425" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/Conv2d[conv]/ret.427"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b10]/ReLU[act3]/ret.425" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ret.447"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/Conv2d[conv]/ret.427" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28973"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/28973" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/Conv2d[conv]/ret.431"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/Conv2d[conv]/ret.431" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29002"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29002" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/29051"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29002" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.441"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/29051" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc1]/ret.435"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc1]/ret.435" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ReLU[act]/29074"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ReLU[act]/29074" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc2]/ret.437"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/Conv2d[fc2]/ret.437" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.439"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.439" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.441"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/SEModule[se]/ret.441" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv3]/Conv2d[conv]/ret.443"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ConvNormAct[conv3]/Conv2d[conv]/ret.443" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ret.447"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ret.447" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ReLU[act3]/ret.449"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ReLU[act3]/ret.449" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/Conv2d[conv]/ret.451"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b11]/ReLU[act3]/ret.449" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ret.471"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/Conv2d[conv]/ret.451" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29163"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29163" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/Conv2d[conv]/ret.455"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/Conv2d[conv]/ret.455" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29192"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29192" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/29241"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29192" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.465"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/29241" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc1]/ret.459"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc1]/ret.459" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ReLU[act]/29264"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ReLU[act]/29264" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc2]/ret.461"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/Conv2d[fc2]/ret.461" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.463"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.463" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.465"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/SEModule[se]/ret.465" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv3]/Conv2d[conv]/ret.467"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ConvNormAct[conv3]/Conv2d[conv]/ret.467" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ret.471"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ret.471" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ReLU[act3]/ret.473"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ReLU[act3]/ret.473" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/Conv2d[conv]/ret.475"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b12]/ReLU[act3]/ret.473" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ret.495"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/Conv2d[conv]/ret.475" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29353"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29353" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/Conv2d[conv]/ret.479"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/Conv2d[conv]/ret.479" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29382"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29382" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/29431"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29382" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.489"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/29431" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc1]/ret.483"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc1]/ret.483" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ReLU[act]/29454"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ReLU[act]/29454" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc2]/ret.485"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/Conv2d[fc2]/ret.485" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.487"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.487" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.489"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/SEModule[se]/ret.489" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv3]/Conv2d[conv]/ret.491"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ConvNormAct[conv3]/Conv2d[conv]/ret.491" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ret.495"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ret.495" -> "TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ReLU[act3]/ret.497"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ReLU[act3]/ret.497" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.499"
+	"TFLidarBackbone/RegStage[s3]/Bottleneck[b13]/ReLU[act3]/ret.497" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.519"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/Conv2d[conv]/ret.499" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29543"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv1]/BatchNormAct2d[bn]/ReLU[act]/29543" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.503"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/Conv2d[conv]/ret.503" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29572"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29572" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/29621"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv2]/BatchNormAct2d[bn]/ReLU[act]/29572" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.513"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/29621" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.507"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc1]/ret.507" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ReLU[act]/29644"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ReLU[act]/29644" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.509"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/Conv2d[fc2]/ret.509" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.511"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.511" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.513"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/SEModule[se]/ret.513" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.515"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[conv3]/Conv2d[conv]/ret.515" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ret.523"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ConvNormAct[downsample]/Conv2d[conv]/ret.519" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ret.523"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ret.523" -> "TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ReLU[act3]/ret.525"
+	"TFLidarBackbone/RegStage[s4]/Bottleneck[b1]/ReLU[act3]/ret.525" -> "TFLidarBackbone/Conv2d[change_channel]/ret"
+	"TFLidarBackbone/Conv2d[change_channel]/ret" -> return_0
+}

@@ -1,0 +1,300 @@
+digraph IFLidarBranch {
+	input_0 [label="type:nndct_input
+name:IFLidarBranch::input_0
+assigned device:user
+out shape:[[1, 224, 224, 3]]" color=black]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[0]/ret.3" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[0]/ret.3
+assigned device:dpu
+out shape:[[1, 112, 112, 32]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[2]/4911" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[2]/4911
+assigned device:dpu
+out shape:[[1, 112, 112, 32]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[3]/ret.7" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[3]/ret.7
+assigned device:dpu
+out shape:[[1, 112, 112, 32]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[5]/4939" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[5]/4939
+assigned device:dpu
+out shape:[[1, 112, 112, 32]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[6]/ret.11" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[6]/ret.11
+assigned device:dpu
+out shape:[[1, 112, 112, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/ReLU[act1]/4967" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/ReLU[act1]/4967
+assigned device:dpu
+out shape:[[1, 112, 112, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/MaxPool2d[maxpool]/4982" [label="type:nndct_maxpool
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/MaxPool2d[maxpool]/4982
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv1]/ret.15" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv1]/ret.15
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act1]/5012" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act1]/5012
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv2]/ret.19" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv2]/ret.19
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/5042" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/5042
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act2]/5043" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act2]/5043
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv1]/ret.23" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv1]/ret.23
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act1]/5072" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act1]/5072
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv2]/ret.27" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv2]/ret.27
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/5102" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/5102
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act2]/5103" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act2]/5103
+assigned device:dpu
+out shape:[[1, 56, 56, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv1]/ret.31" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv1]/ret.31
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act1]/5132" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act1]/5132
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv2]/ret.35" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv2]/ret.35
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5174" [label="type:nndct_avgpool
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5174
+assigned device:dpu
+out shape:[[1, 28, 28, 64]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.39" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.39
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/5204" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/5204
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act2]/5205" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act2]/5205
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv1]/ret.43" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv1]/ret.43
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act1]/5234" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act1]/5234
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv2]/ret.47" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv2]/ret.47
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/5264" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/5264
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act2]/5265" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act2]/5265
+assigned device:dpu
+out shape:[[1, 28, 28, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv1]/ret.51" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv1]/ret.51
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act1]/5294" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act1]/5294
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv2]/ret.55" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv2]/ret.55
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5336" [label="type:nndct_avgpool
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5336
+assigned device:dpu
+out shape:[[1, 14, 14, 128]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.59" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.59
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/5366" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/5366
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act2]/5367" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act2]/5367
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv1]/ret.63" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv1]/ret.63
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act1]/5396" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act1]/5396
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv2]/ret.67" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv2]/ret.67
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/5426" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/5426
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act2]/5427" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act2]/5427
+assigned device:dpu
+out shape:[[1, 14, 14, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv1]/ret.71" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv1]/ret.71
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act1]/5456" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act1]/5456
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv2]/ret.75" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv2]/ret.75
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5498" [label="type:nndct_avgpool
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5498
+assigned device:dpu
+out shape:[[1, 7, 7, 256]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.79" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.79
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/5528" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/5528
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act2]/5529" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act2]/5529
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv1]/ret.83" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv1]/ret.83
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act1]/5558" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act1]/5558
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv2]/ret.87" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv2]/ret.87
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/5588" [label="type:nndct_elemwise_add
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/5588
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act2]/5589" [label="type:nndct_relu
+name:IFLidarBranch::IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act2]/5589
+assigned device:dpu
+out shape:[[1, 7, 7, 512]]" color=blue]
+	"IFLidarBranch/Conv2d[proj]/ret" [label="type:nndct_conv2d
+name:IFLidarBranch::IFLidarBranch/Conv2d[proj]/ret
+assigned device:dpu
+out shape:[[1, 7, 7, 256]]" color=blue]
+	"IFLidarBranch/Conv2d[proj]/ret_sink_transpose_0" [label="type:nndct_permute
+name:IFLidarBranch::IFLidarBranch/Conv2d[proj]/ret_sink_transpose_0
+assigned device:cpu
+out shape:[[1, 256, 7, 7]]" color=red]
+	"IFLidarBranch/5648" [label="type:aten::mean
+name:IFLidarBranch::IFLidarBranch/5648
+assigned device:cpu
+out shape:[[1, 256]]" color=red]
+	return_0 [label="type:nndct_return
+name:IFLidarBranch::return_0
+assigned device:user
+out shape:[]" color=black]
+	input_0 -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[0]/ret.3"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[0]/ret.3" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[2]/4911"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[2]/4911" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[3]/ret.7"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[3]/ret.7" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[5]/4939"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/ReLU[5]/4939" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[6]/ret.11"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[conv1]/Conv2d[6]/ret.11" -> "IFLidarBranch/FeatureListNet[backbone]/ReLU[act1]/4967"
+	"IFLidarBranch/FeatureListNet[backbone]/ReLU[act1]/4967" -> "IFLidarBranch/FeatureListNet[backbone]/MaxPool2d[maxpool]/4982"
+	"IFLidarBranch/FeatureListNet[backbone]/MaxPool2d[maxpool]/4982" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv1]/ret.15"
+	"IFLidarBranch/FeatureListNet[backbone]/MaxPool2d[maxpool]/4982" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/5042"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv1]/ret.15" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act1]/5012"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act1]/5012" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv2]/ret.19"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/Conv2d[conv2]/ret.19" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/5042"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/5042" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act2]/5043"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act2]/5043" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv1]/ret.23"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[0]/ReLU[act2]/5043" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/5102"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv1]/ret.23" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act1]/5072"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act1]/5072" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv2]/ret.27"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/Conv2d[conv2]/ret.27" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/5102"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/5102" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act2]/5103"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act2]/5103" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv1]/ret.31"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer1]/BasicBlock[1]/ReLU[act2]/5103" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5174"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv1]/ret.31" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act1]/5132"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act1]/5132" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv2]/ret.35"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Conv2d[conv2]/ret.35" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/5204"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5174" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.39"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.39" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/5204"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/5204" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act2]/5205"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act2]/5205" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv1]/ret.43"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[0]/ReLU[act2]/5205" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/5264"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv1]/ret.43" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act1]/5234"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act1]/5234" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv2]/ret.47"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/Conv2d[conv2]/ret.47" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/5264"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/5264" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act2]/5265"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act2]/5265" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv1]/ret.51"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer2]/BasicBlock[1]/ReLU[act2]/5265" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5336"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv1]/ret.51" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act1]/5294"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act1]/5294" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv2]/ret.55"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Conv2d[conv2]/ret.55" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/5366"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5336" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.59"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.59" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/5366"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/5366" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act2]/5367"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act2]/5367" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv1]/ret.63"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[0]/ReLU[act2]/5367" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/5426"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv1]/ret.63" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act1]/5396"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act1]/5396" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv2]/ret.67"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/Conv2d[conv2]/ret.67" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/5426"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/5426" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act2]/5427"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act2]/5427" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv1]/ret.71"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer3]/BasicBlock[1]/ReLU[act2]/5427" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5498"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv1]/ret.71" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act1]/5456"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act1]/5456" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv2]/ret.75"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Conv2d[conv2]/ret.75" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/5528"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/AvgPool2d[0]/5498" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.79"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/Sequential[downsample]/Conv2d[1]/ret.79" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/5528"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/5528" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act2]/5529"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act2]/5529" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv1]/ret.83"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[0]/ReLU[act2]/5529" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/5588"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv1]/ret.83" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act1]/5558"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act1]/5558" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv2]/ret.87"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/Conv2d[conv2]/ret.87" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/5588"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/5588" -> "IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act2]/5589"
+	"IFLidarBranch/FeatureListNet[backbone]/Sequential[layer4]/BasicBlock[1]/ReLU[act2]/5589" -> "IFLidarBranch/Conv2d[proj]/ret"
+	"IFLidarBranch/Conv2d[proj]/ret" -> return_0
+	"IFLidarBranch/Conv2d[proj]/ret" -> "IFLidarBranch/Conv2d[proj]/ret_sink_transpose_0"
+	"IFLidarBranch/Conv2d[proj]/ret_sink_transpose_0" -> "IFLidarBranch/5648"
+	"IFLidarBranch/5648" -> return_0
+}

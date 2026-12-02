@@ -1,0 +1,10 @@
+Selected recording: /home/ugrad/driftmier_feasibility/bag_aug05/drive_20260805_150756
+Known feasibility-study facts:
+- Approx. size: 7.4 GiB
+- Duration: 188.634 s
+- LiDAR: /lidar/points (~10 Hz)
+- OXTS: /oxts/fix, /oxts/imu, /oxts/velocity (~100 Hz)
+- TF: /tf and /tf_static
+- Cameras: ~10 Hz
+
+ros2 bag info output:

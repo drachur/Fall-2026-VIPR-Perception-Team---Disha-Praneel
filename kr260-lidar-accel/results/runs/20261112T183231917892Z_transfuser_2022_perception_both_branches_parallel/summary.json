@@ -1,0 +1,69 @@
+{
+  "run_id": "20261112T183231917892Z_transfuser_2022_perception_both_branches_parallel",
+  "utc": "2026-11-12T18:32:31Z",
+  "official": false,
+  "model": "transfuser_2022",
+  "pipeline": "perception: raster(A53)+lidar 5 stages+image 5 stages (DPU, grouped-conv split, C++ runner)+fused glue (lidar 8x8, image 5x22 anchors); GPT excluded (zero stand-in)",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 5,
+  "n_measured": 50,
+  "e2e_ms": {
+    "n": 50,
+    "mean": 150.72391014,
+    "std": 0.47181495087466135,
+    "min": 149.430933,
+    "max": 151.843582,
+    "p50": 150.7240615,
+    "p90": 151.28474110000002,
+    "p99": 151.75563680000002
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 50,
+      "mean": 4.531162980000001,
+      "std": 0.05050727376167042,
+      "min": 4.44349,
+      "max": 4.677362,
+      "p50": 4.5270410000000005,
+      "p90": 4.5968389,
+      "p99": 4.660359
+    },
+    "stage_both_branches": {
+      "n": 250,
+      "mean": 23.858622347999987,
+      "std": 22.76282197720465,
+      "min": 1.482354,
+      "max": 68.038556,
+      "p50": 15.024451,
+      "p90": 67.4211939,
+      "p99": 67.93394019
+    },
+    "fuse_both_branches": {
+      "n": 200,
+      "mean": 6.599072129999999,
+      "std": 1.9651743126914734,
+      "min": 4.891664,
+      "max": 9.97851,
+      "p50": 6.119930500000001,
+      "p90": 9.77054,
+      "p99": 9.85266421
+    }
+  },
+  "fps": 6.634647409764977,
+  "window_s": 7.538260034,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.302079999999985,
+    "active_w": 5.7919628647214845,
+    "energy_per_frame_mj": 873.1849805803001,
+    "dyn_energy_per_frame_mj": 224.58102603888804,
+    "samples_active": 377,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "random weights; 30000 synthetic pts; GPT ~3-5 s/frame on the A53 not included"
+}

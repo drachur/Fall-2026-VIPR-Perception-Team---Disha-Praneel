@@ -1,0 +1,49 @@
+{
+  "run_id": "20261119T175813044757Z_interfuser_trained_if_rgb224_cpp",
+  "utc": "2026-11-19T17:58:13Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "trained_if_rgb224=dpu(B4096),runner=cpp",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "9b9f19d7d4324c6f6dd58b0d9488b4738cd457313c7d7b4840f24cf65f6106ce",
+  "n_warmup": 10,
+  "n_measured": 200,
+  "e2e_ms": {
+    "n": 200,
+    "mean": 16.615443429999992,
+    "std": 0.04459359548530069,
+    "min": 16.55178,
+    "max": 16.913882,
+    "p50": 16.617610499999998,
+    "p90": 16.644552,
+    "p99": 16.7851954
+  },
+  "stages_ms": {
+    "dpu": {
+      "n": 200,
+      "mean": 16.58812459,
+      "std": 0.04225469980404011,
+      "min": 16.52558,
+      "max": 16.865912,
+      "p50": 16.590955,
+      "p90": 16.61716,
+      "p99": 16.758675599999997
+    }
+  },
+  "fps": 60.18497214431553,
+  "window_s": 3.328620914,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 4.3071999999999875,
+    "active_w": 6.914910179640718,
+    "energy_per_frame_mj": 115.08156836157501,
+    "dyn_energy_per_frame_mj": 43.39638835767123,
+    "samples_active": 167,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "trained_if_rgb224; random weights; check max_lsb 0"
+}

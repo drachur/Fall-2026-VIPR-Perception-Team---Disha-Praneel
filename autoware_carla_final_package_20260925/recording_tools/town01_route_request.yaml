@@ -1,0 +1,19 @@
+# Saved RViz goal from 2026-09-25. Use after a fresh launch with routing unset.
+# CARLA spawn index 148: 229.781677,2.020112,0.300000,0,0,-0.000092
+# These goal coordinates are in ROS map, not CARLA coordinates.
+header:
+  stamp: {sec: 0, nanosec: 0}
+  frame_id: map
+option:
+  allow_goal_modification: false
+goal:
+  position:
+    x: 354.42169189453125
+    y: -1.4429149627685547
+    z: 0.0
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: -0.09254085821743083
+    w: 0.9957088879589161
+waypoints: []

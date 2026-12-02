@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Calibration point picker</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{margin:0;font-family:sans-serif;display:flex;flex-direction:column;height:100vh}
+#bar{padding:6px;background:#eee;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#main{flex:1;display:flex;min-height:0}
+#imgwrap{flex:1;position:relative;overflow:auto;background:#222}
+#img{width:100%;display:block;cursor:crosshair}
+#map{flex:1}
+#tbl{height:22vh;overflow:auto;font-size:13px;padding:4px}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:2px 6px}
+.dot{position:absolute;width:10px;height:10px;margin:-7px 0 0 -7px;border-radius:50%;background:#ff0;border:2px solid #f00;pointer-events:none}
+.lbl{position:absolute;color:#ff0;font-weight:bold;text-shadow:0 0 3px #000;pointer-events:none;transform:translate(8px,-20px)}
+</style></head><body>
+<div id="bar">
+Camera: <select id="cam"><option>cam01</option><option>cam02</option><option>cam03</option><option>cam04</option></select>
+Point ID: <input id="pid" value="P1" size="5">
+<span>Click image = pixel for this camera &nbsp;|&nbsp; Click map = lat/lon for this point</span>
+<button id="undo">Undo last</button><button id="exp">Export CSV</button>
+</div>
+<div id="main"><div id="imgwrap"><img id="img"></div><div id="map"></div></div>
+<div id="tbl"></div>
+<script>
+let pts=[];
+try{pts=JSON.parse(localStorage.getItem('calib_pts')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('calib_pts',JSON.stringify(pts))}catch(e){}};
+const img=document.getElementById('img'),wrap=document.getElementById('imgwrap'),
+      cam=document.getElementById('cam'),pid=document.getElementById('pid');
+const cams=['cam01','cam02','cam03','cam04'];
+function loadImg(){img.src='../frames/'+cam.value+'.jpg';}
+img.onload=()=>drawImgDots(); cam.onchange=loadImg;
+img.addEventListener('click',e=>{
+  const r=img.getBoundingClientRect();
+  const u=(e.clientX-r.left)*img.naturalWidth/r.width, v=(e.clientY-r.top)*img.naturalHeight/r.height;
+  pts=pts.filter(p=>!(p.kind=='img'&&p.cam==cam.value&&p.id==pid.value));
+  pts.push({kind:'img',id:pid.value,cam:cam.value,u:+u.toFixed(1),v:+v.toFixed(1)});
+  save();refresh();});
+function drawImgDots(){
+  wrap.querySelectorAll('.dot,.lbl').forEach(x=>x.remove());
+  if(!img.naturalWidth)return;
+  const s=img.clientWidth/img.naturalWidth;
+  pts.filter(p=>p.kind=='img'&&p.cam==cam.value).forEach(p=>{
+    for(const c of ['dot','lbl']){const d=document.createElement('div');d.className=c;
+      d.style.left=(p.u*s)+'px';d.style.top=(p.v*s)+'px';if(c=='lbl')d.textContent=p.id;wrap.appendChild(d);}});}
+const map=L.map('map',{maxZoom:22}).setView([33.947554,-83.376504],19);
+L.tileLayer('https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/56102/{z}/{y}/{x}',
+  {maxZoom:22,maxNativeZoom:19,attribution:'Esri World Imagery'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+map.on('click',e=>{
+  pts=pts.filter(p=>!(p.kind=='map'&&p.id==pid.value));
+  pts.push({kind:'map',id:pid.value,lat:+e.latlng.lat.toFixed(8),lon:+e.latlng.lng.toFixed(8)});
+  save();refresh();});
+function drawMap(){layer.clearLayers();
+  pts.filter(p=>p.kind=='map').forEach(p=>L.circleMarker([p.lat,p.lon],{radius:5,color:'#f00',fillColor:'#ff0',fillOpacity:1})
+    .bindTooltip(p.id,{permanent:true,direction:'right'}).addTo(layer));}
+function drawTable(){
+  const ids=[...new Set(pts.map(p=>p.id))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  let h='<table><tr><th>ID</th><th>lat</th><th>lon</th>'+cams.map(c=>'<th>'+c+' (u,v)</th>').join('')+'</tr>';
+  for(const id of ids){const m=pts.find(p=>p.kind=='map'&&p.id==id);
+    h+='<tr><td>'+id+'</td><td>'+(m?m.lat:'')+'</td><td>'+(m?m.lon:'')+'</td>'+
+      cams.map(c=>{const q=pts.find(p=>p.kind=='img'&&p.id==id&&p.cam==c);return '<td>'+(q?q.u+', '+q.v:'')+'</td>'}).join('')+'</tr>';}
+  document.getElementById('tbl').innerHTML=h+'</table>';}
+function refresh(){drawImgDots();drawMap();drawTable();}
+document.getElementById('undo').onclick=()=>{pts.pop();save();refresh();};
+document.getElementById('exp').onclick=()=>{
+  const csv='id,kind,cam,u,v,lat,lon\n'+pts.map(p=>[p.id,p.kind,p.cam||'',p.u??'',p.v??'',p.lat??'',p.lon??''].join(',')).join('\n')+'\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='calib_points.csv';a.click();};
+window.addEventListener('resize',drawImgDots);
+loadImg();refresh();
+</script></body></html>

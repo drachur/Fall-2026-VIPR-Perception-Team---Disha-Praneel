@@ -1,0 +1,49 @@
+{
+  "run_id": "20261106T185215882233Z_interfuser_c_kernel_i8",
+  "utc": "2026-11-06T18:52:15Z",
+  "official": false,
+  "model": "interfuser",
+  "pipeline": "raster=c_kernel_i8",
+  "batch": 1,
+  "manifest_version": 0.2,
+  "manifest_sha256": "032a9d5e07ae7e32a53d58b5f291fa0902e658029783da0ec26cfa9481b9443f",
+  "n_warmup": 20,
+  "n_measured": 300,
+  "e2e_ms": {
+    "n": 300,
+    "mean": 4.14228912,
+    "std": 0.03550637890598887,
+    "min": 4.068224,
+    "max": 4.283325,
+    "p50": 4.1378045,
+    "p90": 4.1898859,
+    "p99": 4.2426187
+  },
+  "stages_ms": {
+    "raster": {
+      "n": 300,
+      "mean": 4.116245423333336,
+      "std": 0.0350986873983593,
+      "min": 4.043904,
+      "max": 4.257395,
+      "p50": 4.1115595,
+      "p90": 4.16397,
+      "p99": 4.2169482
+    }
+  },
+  "fps": 241.41241015064637,
+  "window_s": 1.25047605,
+  "power": {
+    "source": "hwmon:ina260_u14 (power1_input[uW])",
+    "idle_w": 3.1564399999999906,
+    "active_w": 3.390161290322579,
+    "energy_per_frame_mj": 14.130878878166667,
+    "dyn_energy_per_frame_mj": 0.9740368006267053,
+    "samples_active": 62,
+    "samples_idle": 250,
+    "sample_errors": 0,
+    "boundary": null
+  },
+  "latency_boundary": null,
+  "notes": "synthetic clouds, 30000 pts/frame, seed 0; KR260 A53 CPU baseline; PYNQ overlay loaded but unused"
+}

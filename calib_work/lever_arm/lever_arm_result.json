@@ -1,0 +1,29 @@
+{
+ "bag": "/home/ugrad/calib_work/lever_arm/cache_all_20261019_145927.npz",
+ "antenna_rel_base_footprint_m": {
+  "forward": -0.01,
+  "left": -0.44
+ },
+ "antenna_rel_lidar_vehicle_axes_m": {
+  "forward": -1.75,
+  "left": -0.44
+ },
+ "antenna_rel_lidar_lidar_axes_xy_m": [
+  -1.746,
+  -0.44
+ ],
+ "height_note": "vertical offset not observable from driving; measure or read from photo",
+ "lidar_in_base_footprint_m": [
+  1.74,
+  0.0,
+  1.762
+ ],
+ "gps_time_minus_lidar_time_s": 0.0,
+ "approx_uncertainty_m": {
+  "forward": 0.05,
+  "left": 0.03
+ },
+ "sharpness_best": 17.0896372780232,
+ "sharpness_antenna_at_base": 14.778782465228453,
+ "clock_separation_pct": -0.0008005654817724214
+}

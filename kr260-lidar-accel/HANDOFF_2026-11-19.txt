@@ -1,0 +1,188 @@
+HANDOFF - 2026-11-19 (day 4) - KR260 reusable LiDAR accelerator (Praneel)
+Project folder: ~/Documents/kr260-lidar-accel/kr260-lidar-accel/   (all paths below are relative to it)
+Board copy:     ~/kr260-lidar-accel on the KR260   (ssh kr260)
+Earlier days: HANDOFF_2026-11-06.txt, HANDOFF_2026-11-12.txt. Cumulative: HANDOFF.txt. This file covers today.
+For Disha: NOTE_FOR_DISHA_2026-11-19.txt (plain text, written for her).
+
+======================================================================
+1. SUMMARY
+======================================================================
+Today started from Disha's closed-loop CARLA results (TransFuser with the trained stem on the KR260) and
+focused on the trained models on the accelerator side. Everything below was measured on this PC (Vitis AI
+container) and on the KR260; all DPU results are bit-exact against the quantizer simulation.
+
+  TransFuser trained stem (seed 1)
+  - The reported stem error (12-89 %, cosine 0.595) came from near-empty half-sweep LiDAR ticks the model
+    never sees. Real error on inference inputs: 12.1 % median relative L2, 24.1 % max, cosine >= 0.975.
+  - Re-tuned fix points: 10.65 % median, 23.3 % max on held-out frames; same contract; bit-exact; 5.62 ms.
+    Ready for Disha's closed-loop A/B.
+  - Her 53 cm waypoint outlier: the stem's error there is ordinary; the policy is more sensitive in that
+    dense-traffic scene.
+  - The SSH split costs 13.09 ms per frame (6.73 ms of it transport alone).
+
+  InterFuser
+  - CORRECTION: left/right cameras are 128x128 in the agent (I had used 224x224 on Nov 12). Perception
+    frame 65.9 -> 48.6 ms, transformer 947 -> 827 ms (fp32), pipelined 1.04 -> 1.19 fps.
+  - Trained LiDAR branch: 7.6 % median error vs FP32; end to end on the board from raw XYZI
+    (raster exact at fix point 5, DPU bit-exact, token within ~4 %), 10.3 ms per frame.
+  - Trained camera branch: ~26-28 % median error with plain single-scene calibration; varied-scene
+    calibration from Disha's route videos + fast finetuning brings it to 17.4 % (128) / 17.6 % (224),
+    bit-exact on the board. Report: reports/board/interfuser_trained_2026-11-19.md.
+
+Nothing was committed or pushed; the project is not a git repo. Disha's workspace was only read.
+
+======================================================================
+2. BOARD STATE AND RULES
+======================================================================
+- Board ON (up 7 days), DPU overlay loaded (xclbin 08E01005-...), idle. Disk 1.5 GB free (95 % full).
+- After EVERY reboot, before any DPU program, Praneel runs (sudo password; Claude cannot):
+      ssh -t kr260 'sudo bash ~/kr260-lidar-accel/board/load_dpu_overlay.sh'
+- NEVER rsync --delete to the board: ~/kr260-lidar-accel/board/seed1_stem_worker.py and build/trained_tp/
+  are Disha's (they exist only on the board / in her workspace). Copy specific files, then sync.
+- Her worker pins the deployed stem by path and SHA-256 (9f66f6eb...); nothing of ours replaces it.
+- Running her worker read-only (as tools/time_split_roundtrip.py does) is fine; it exits on EOF.
+
+======================================================================
+3. WHAT WAS DONE TODAY (in order)
+======================================================================
+3.1 Took stock of Disha's work and the other workspace's changes to this project
+  - Read her diagnostic review / evaluation (pasted by Praneel). On Nov 12 after 15:00 the other workspace
+    added golden/transfuser_input.py (target-point image + board input packing), board/check_transfuser_stem.py,
+    tests/test_transfuser_target.py, build/trained_tp/ (trained 3-channel stem), and fixed the grouped-conv
+    split so the new BN branches stay in eval mode. Reviewed; kept as is.
+  - tools/vai.sh: new VAI_DATA=<dir> option mounts a data folder read-only at /data in the container
+    (used to read her checkpoints and recordings without copying them).
+
+3.2 TransFuser stem: the real quantization error (tools/stem_quant_study.py)
+  - The stem's earlier check alternated ~20 / ~6,200 occupied BEV cells: CARLA LiDAR at 10 Hz vs a 20 Hz
+    sim gives half a sweep per tick; upstream TransFuser runs the net every other tick (action_repeat = 2),
+    so the back-half ticks never reach it. All 1,834 saved inference inputs are dense (min 3,321 cells).
+  - Deployed config on 200 held-out board-run inputs: 12.1 % median, 17.5 % p95, 24.1 % max, cos >= 0.975.
+    Output rounding to the 0.25 grid alone: 6.9 % median.
+  - Recalibrating on dense frames is WORSE (41-50 %): coarser activation scales on 11 of 21 nodes.
+
+3.3 TransFuser stem: fix-point search and candidate (tools/stem_fixpos_search.py)
+  - Greedy +/-1 moves of activation fix points, scored on 48 reference-run inputs; 9 moves; the input-node
+    move was reverted (keeps input fp 6). Held-out: 10.65 % median, 16.3 % p95, 23.3 % max. Output fp 3 is
+    worse (23 %, clipping). Lower error on 853 of 917 board-run frames.
+  - build/stem_study/searched_in6/compiled/tf_s1.xmodel, sha256 9aed58db...7fca: 3 DPU / 3 CPU, input fp 6,
+    output fp 2 (same contract as deployed). Board: bit-exact, 5.62 ms p50, 8.0 mJ/frame above idle.
+
+3.4 Disha's 53 cm outlier (tools/stem_error_per_frame.py)
+  - Stem error for all 917 board-run inputs joined with her shadow waypoint deltas: outlier frame 11.75 %
+    (rank 487/917); Spearman(stem error, waypoint delta) = -0.29; the six largest deltas fall in 286-295 s
+    (dense queue) and coincide with differing detection counts (13 % vs 2.1 % chance of > 10 cm).
+  - Data: build/stem_study/stem_error_vs_waypoints_board_run.json.
+
+3.5 Cost of the split (tools/time_split_roundtrip.py, results/split_roundtrip.json)
+  - Through her worker over one SSH session: 13.09 ms p50 / 13.89 ms p99 per frame; SSH transport alone
+    (196 KB in, 295 KB out) 6.73 ms. FP32 stem on the RTX 4090 would be < 1 ms.
+  - Report for 3.2-3.5: reports/board/trained_stem_2026-11-19.md (incl. A/B steps for Disha).
+
+3.6 InterFuser camera-size correction
+  - interfuser_agent.py: front 224x224, left/right 128x128, center 128x128. tools/dump_reference.py,
+    board/interfuser_frame.py and board/interfuser_pipelined.py fixed; transformer re-exported
+    (build/interfuser_head_onnx_v2, 151 encoder tokens).
+  - Re-measured (random weights): cameras 57.7 -> 40.7 ms; perception 69.6 / 65.9 -> 52.3 / 48.6 ms
+    (sequential / overlapped); transformer fp32 947 -> 827 ms, int8 729 -> 638 ms; pipelined 1.04 -> 1.19 fps.
+  - Correction box added to reports/board/system_latency_2026-11-12.md.
+
+3.7 Trained InterFuser on the DPU (tools/interfuser_trained_build.py)
+  - Weights interfuser.pth.tar (sha256 39548dcf...), strict load. Inputs built as the agent does:
+    LiDAR from recorded XYZI (only the dense half-sweeps the agent stores on even steps); cameras from
+    Disha's captures (TransFuser rig 960x480 fov 120) approximated to InterFuser's rig (center crop
+    640x480 -> 800x600 / 400x300), then the agent's own resize / crop / normalize.
+  - LiDAR branch (20 calib / 10 held-out frames): 7.6 % median, 7.9 % max, cos >= 0.997; input fp 5.
+  - Camera 224 (front) and 128 (left/right/center), single-scene calibration: 22.8 % / 22.1 % median.
+  - All three bit-exact on the board: LiDAR 6.8 ms, camera224 16.6 ms, camera128 8.0 ms
+    (trained DPU perception ~47 ms per frame).
+  - End to end from raw XYZI on the board (board/run_dpu_interfuser.py check/bench with the trained
+    xmodel): raster int8 exact at fp 5, DPU bit-exact, cosine >= 0.9969, global token within 3.6-4.5 %,
+    10.3 ms per frame (raster 3.0, DPU 6.9, token 0.25).
+  - Raster kernel: C-sim vectors now include fix point 5 (tests/gen_hls_vectors.py): 52/52, also FMA.
+
+3.8 Trained InterFuser camera branch: improving the error (finished 14:55)
+  - Fast finetuning (Vitis AI AdaQuant, --fast-finetune) on the single capture scene:
+      same-scene held-out: camera128 22.1 -> 11.9 %, camera224 22.8 -> 11.9 % (median)
+      60 route-wide video frames (tools/interfuser_cam_robustness.py, results in
+      build/interfuser_trained/robustness.json): camera128 26.3 -> 21.7 %, camera224 27.5 -> 22.4 %
+      => partly overfit to the one scene. Finetuned camera128 is bit-exact on the board (8.0 ms).
+  - Varied-scene calibration from Disha's full-route videos (calib: reference-run video, 48 frames +
+    capture side views; eval: board-run video, a different drive):
+      camera128 plain: 22.2 % median, 32.1 % max, cos >= 0.950 (vs 26.3 / 38.8 / 0.922 single-scene)
+  - All configs on the SAME 60 board-run video frames (build/interfuser_trained/robustness_boardvideo.json),
+    median / p95 / worst cosine:
+      128 single plain 27.8 / 34.4 / 0.925   single ft 23.2 / 26.8 / 0.937
+          video plain  23.1 / 28.4 / 0.928   video ft  17.4 / 22.2 / 0.948   <- chosen
+      224 single plain 26.4 / 41.2 / 0.903   single ft 22.1 / 28.7 / 0.936
+          video plain  24.1 / 34.0 / 0.929   video ft  17.6 / 23.8 / 0.951   <- chosen
+  - Chosen builds, bit-exact on the board at unchanged speed:
+      build/interfuser_trained_video_ft/if_rgb224/compiled/if_rgb224.xmodel  sha256 92b49ba6...  16.6 ms
+      build/interfuser_trained_video_ft/if_rgb128/compiled/if_rgb128.xmodel  sha256 9f4c4180...   8.0 ms
+    (LiDAR: build/interfuser_trained/if_lidar/compiled/if_lidar.xmodel  sha256 8c2a0e9c...  6.8 ms)
+  - To rebuild one:
+      VAI_DATA=/home/ugrad/Documents/Codex/2026-11-12/i-x20/outputs tools/vai.sh if python \
+        tools/interfuser_trained_build.py --only if_rgb224 --fast-finetune \
+        --weights /data/checkpoints/interfuser/interfuser.pth.tar \
+        --lidar-calib 'build/data/town05_lidar/points/tick_*.npz' --lidar-eval '/data/Town05-RGB-ZMXqPw/packets/tick_*.npz' \
+        --camera-packets '/data/Town05-RGB-ZMXqPw/packets/tick_*.npz' --camera-eval 6 \
+        --camera-calib-video /data/TransFuser-diagnostic-pair-dusqg9/reference/front-camera.mp4 \
+        --camera-eval-video /data/TransFuser-diagnostic-pair-dusqg9/board/front-camera.mp4 \
+        --camera-video-frames 48 --arch /work/configs/dpu/kr260_board_arch.json --out build/interfuser_trained_video_ft
+  - Report: reports/board/interfuser_trained_2026-11-19.md.
+
+3.9 Things learned along the way
+  - The Vitis AI quantizer quantizes its input tensor IN PLACE in test mode. Saved "_input" vectors are
+    therefore already on the int8 grid (harmless for the board checks: float2fix is idempotent). The
+    "_float" vectors written by tools/quantize_compile.py were computed after that, i.e. on the rounded
+    input; the error figures reported by the newer tools use references computed before quantization.
+  - Several quantizers in one process can contaminate each other; the new tools run one config per process.
+
+======================================================================
+4. NEW OR CHANGED FILES TODAY
+======================================================================
+  tools/stem_quant_study.py          TransFuser stem: score/calibrate/export quant configs on saved inference inputs
+  tools/stem_fixpos_search.py        greedy activation fix-point search
+  tools/stem_error_per_frame.py      per-frame stem feature error for a whole run
+  tools/time_split_roundtrip.py      host <-> board round trip through Disha's worker (+ SSH-only echo)
+  tools/interfuser_trained_build.py  trained InterFuser LiDAR / camera builds (agent-faithful inputs, fast finetune, video calib)
+  tools/interfuser_cam_robustness.py score a camera config on route-wide video frames
+  tools/vai.sh                       VAI_DATA read-only /data mount
+  tools/dump_reference.py            InterFuser left/right cameras 128x128
+  tests/gen_hls_vectors.py           fix point 5 vectors (hls/vectors regenerated, 52 cases)
+  board/interfuser_frame.py, board/interfuser_pipelined.py   camera sizes corrected
+  build/stem_study/                  deployed / dense_cal / searched configs, study.json, per-frame JSONs
+  build/interfuser_trained/, _ft/, _video/, _video_ft/        trained InterFuser builds
+  build/interfuser_head_onnx_v2/     InterFuser transformer + heads, 151 tokens (fp32 + int8)
+  build/data/town05_lidar/           extracted copy of Disha's 40-tick LiDAR recording
+  results/split_roundtrip.json, results/runs/20261119T*   today's board records
+  reports/board/trained_stem_2026-11-19.md                 TransFuser stem report (+ A/B steps)
+  reports/board/system_latency_2026-11-12.md               correction box (InterFuser camera sizes)
+  reports/board/interfuser_trained_2026-11-19.md           trained InterFuser report (final builds)
+  NOTE_FOR_DISHA_2026-11-19.txt, HANDOFF_2026-11-19.txt (this file), HANDOFF.txt (day-4 section)
+
+======================================================================
+5. OPEN ITEMS
+======================================================================
+  Praneel
+  [ ] Send NOTE_FOR_DISHA_2026-11-19.txt to Disha (corrected InterFuser numbers; stem candidate).
+  [ ] Still from earlier: sudo xmutil bootfw_status; 12 V power meter; free PC disk for Vitis HLS;
+      agree the full-system latency / power boundary with Disha.
+  Disha
+  [ ] Closed-loop A/B with the candidate stem (path + digest in the note); compare shadow waypoint deltas.
+  [ ] Update her documents: InterFuser perception 65.92 -> 48.6 ms (and the transformer numbers).
+  [ ] InterFuser closed-loop trial: use build/interfuser_trained/if_lidar (LiDAR, fp 5) and
+      build/interfuser_trained_video_ft/if_rgb224 + if_rgb128 (cameras). Real InterFuser-rig camera frames
+      would make the camera calibration solid.
+  Team decision
+  [ ] Where the transformers run (unchanged): ~0.8 s/frame InterFuser, ~3-5 s TransFuser on the A53.
+  [ ] Whether the SSH split is worth it for TransFuser (13 ms on the board vs < 1 ms on the GPU).
+
+======================================================================
+6. CAVEATS
+======================================================================
+  - Trained-InterFuser camera inputs approximate the InterFuser rig from TransFuser-rig images; numbers
+    are provisional until real InterFuser-rig frames are used.
+  - The trained-InterFuser LiDAR held-out frames are a second recording from the same spawn point.
+  - The stem candidate's effect on driving is unknown until Disha's closed-loop A/B.
+  - Raster numbers on the board are the kernel's C code on the A53; the FPGA kernel still needs Vitis HLS.
