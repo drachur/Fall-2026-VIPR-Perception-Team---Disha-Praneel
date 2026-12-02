@@ -4,10 +4,6 @@
 
 This repository brings together work on Autoware integration, CARLA simulation, LiDAR acceleration on the AMD Kria KR260, roadside camera/LiDAR calibration, and ZED X stereo-camera verification. It contains source code, experiment scripts, reports, and selected evidence from the Fall 2026 work.
 
-**Start by choosing one project below and reproducing one recorded result.** These projects use different machines, environments, and datasets; there is no single command that launches the whole repository.
-
-> **Handoff updated: December 2, 2026.** Results below describe the archived experiments, not a fresh validation of every system. Raw bags, the large roadside video, compiled accelerator models, build directories, credentials, and local settings are not included. Some scripts still use paths from the original lab machines.
-
 ## Start here
 
 1. **Choose a workstream** using the directory guide below.
@@ -203,14 +199,5 @@ For each experiment, retain:
 - **Interpretation:** what the experiment establishes, what remains untested, and the next action.
 
 In performance reports, distinguish a kernel measurement from full-system latency, simulator timing from hardware timing, and random-weight tests from trained-model evaluation. For power results, state the measured electrical boundary and whether idle power was subtracted.
-
-## A useful first-week handoff
-
-- [ ] Choose one workstream and read its latest notes.
-- [ ] Locate missing recordings, models, and environment information with the lab.
-- [ ] Reproduce one baseline and record any mismatch with the archive.
-- [ ] Replace machine-specific paths for your setup without overwriting the archived evidence.
-- [ ] Select one open issue and define a measurable success criterion.
-- [ ] Leave a dated handoff with commands, results, remaining questions, and the next reproducible step.
 
 When contributing, work on a branch, keep changes focused, and update the relevant project notes alongside the code. Preserve the upstream license files in `kr260-lidar-accel/third_party/`.
